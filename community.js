@@ -21,3 +21,22 @@ function restoreSection(){
 }
 window.addEventListener('hashchange',restoreSection)
 restoreSection()
+
+const stages = document.querySelector('.stages')
+const choices = stages.querySelectorAll('button')
+function showExample(selected) {
+  choices.forEach(button => {
+    const active = button === selected
+    button.setAttribute('aria-pressed', String(active))
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active
+  })
+}
+choices.forEach(button => button.addEventListener('click', () => showExample(button)))
+showExample(choices[0])
+stages.hidden = false
+
+function revealHostApps() {
+  if (location.hash === '#apps') document.getElementById('club-host').open = true
+}
+window.addEventListener('hashchange', revealHostApps)
+revealHostApps()
