@@ -377,6 +377,8 @@ dialog .choice button { min-height:44px; }
   .block h2,.closing h2 { font-size:clamp(24px,7.15vw,30px); }
   .fit a { padding:7px 0; }
   .block .trio { margin-top:22px; }
+  #weeks .note { font-size:15px; }
+  #weeks .note br { display:revert; }
   #program .track { gap:14px; margin-top:24px; }
   #program .track dl { font-size:15px; }
   #program .track dl div { gap:9px; }

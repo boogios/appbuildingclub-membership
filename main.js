@@ -49,7 +49,7 @@ function show(n, remember = true) {
     `<div><em>${i+1}주 차</em><strong>${track.weeks[i]}</strong><span>${date}　${i === 3 ? '14:00–16:00' : '21:00–22:30'}</span></div>`
   ).join('')
   $('#app-example').textContent = track.example
-  const greeting = name => '안녕하세요, 부기님! 1월 ' + name + ' 모임에 관심이 있어요.'
+  const greeting = name => '안녕하세요, 부기님!\n1월 ' + name + ' 모임이 궁금해요.'
   if (!draft.dataset.edited) {
     draft.value = greeting(label) + '\n\n제 앱으로도 함께할 수 있을까요?'
   } else if (draft.value.startsWith(greeting(previousLabel))) {
