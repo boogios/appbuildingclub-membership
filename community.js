@@ -82,3 +82,17 @@ $('#save-note').onclick = () => {
  link.remove()
  setTimeout(() => URL.revokeObjectURL(link.href), 30000)
 }
+
+const weekly = $('#weekly')
+function refreshWeekly() {
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)
+  const current = today >= weekly.dataset.weekStart && today <= weekly.dataset.weekEnd
+  $('#weekly-title').textContent = current ? '이번 주 앱빌딩클럽' : '앱빌딩클럽 지난 소식'
+  $('#weekly-jump').textContent = current ? '이번 주 소식 보기 ↓' : '클럽 소식 보기 ↓'
+  const checked = weekly.querySelectorAll('input:checked').length
+  weekly.querySelector('output').textContent = checked + ' / 3 확인'
+}
+weekly.addEventListener('change', refreshWeekly)
+window.addEventListener('pageshow', refreshWeekly)
+document.addEventListener('visibilitychange', refreshWeekly)
+refreshWeekly()

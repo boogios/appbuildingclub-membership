@@ -157,3 +157,44 @@ td:last-child{color:#1857cf;font-weight:600;font-size:14px}
   .club .labgrid,.club .notebook { padding:34px 0; }
   #join .btn { font-size:14px; padding:12px 14px; }
 }
+
+#weekly { padding:42px 0 28px; border-bottom:1px solid var(--line); }
+.weekly-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin-bottom:22px; }
+.weekly-heading span { color:#52647b; font-size:15px; font-variant-numeric:tabular-nums; }
+.weekly-feature {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5%;
+  align-items:center;
+  border-radius:26px;
+  padding:clamp(26px,3.4vw,48px);
+  background:#eaf7f1;
+}
+.weekly-feature strong,.weekly-feature output { color:#136650; font-size:15px; font-weight:700; }
+.weekly-feature h3 { margin:9px 0 14px; font-size:clamp(23px,2.25vw,31px); }
+.weekly-feature p { color:#374e53; margin-bottom:18px; max-width:26em; }
+.weekly-feature a { font-weight:700; color:#124bbb; }
+.weekly-feature fieldset {
+  position:relative; margin:0; padding:56px 24px 10px;
+  border:none; background:white; border-radius:18px; min-width:0;
+}
+.weekly-feature legend { position:absolute; top:20px; left:24px; padding:0; font-weight:700; }
+.weekly-feature output { position:absolute; top:21px; right:24px; }
+.weekly-feature label { display:flex; gap:12px; padding:14px 0; align-items:flex-start; border-top:1px solid var(--line); font-size:16px; cursor:pointer; }
+.weekly-feature input { accent-color:#136650; flex:none; width:20px; height:20px; cursor:pointer; margin:2px 0 0; }
+.weekly-links { display:flex; flex-wrap:wrap; gap:8px 32px; margin-top:16px; }
+.weekly-links a { display:flex; align-items:baseline; padding:10px 0; font-size:16px; font-weight:600; gap:10px; }
+.weekly-links a:hover,.weekly-feature a:hover { text-decoration:underline; }
+.weekly-links span { color:#124bbb; font-size:14px; flex:none; }
+@media(max-width:820px) {
+  #weekly { padding:32px 0 20px; }
+  .weekly-heading { margin-bottom:16px; }
+  .weekly-heading span { font-size:14px; }
+  .weekly-feature { grid-template-columns:1fr; gap:20px; padding:20px 16px 16px; border-radius:18px; }
+  .weekly-feature fieldset { padding:48px 14px 4px; font-size:15px; }
+  .weekly-feature legend { left:14px; top:14px; }
+  .weekly-feature output { right:14px; top:15px; font-size:13px; }
+  .weekly-links { display:grid; gap:0; }
+  .weekly-links a,.weekly-feature p,.weekly-feature label { font-size:15px; }
+  .weekly-links a { min-height:44px; }
+}
