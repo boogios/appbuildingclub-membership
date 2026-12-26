@@ -15,12 +15,12 @@ function show(n){
  $('.track strong').textContent='4주 후 남는 것  ·  '+t[2]
  $('.track img').src='assets/'+t[3]+'.png'
  $('#rows').innerHTML=dates.map((d,i)=>`<div><em>${i+1}주 차</em><strong>${t[i+4]}</strong><span>${d}　${i===3?'14:00–16:00':'21:00–22:30'}</span></div>`).join('')
- $('textarea').value='안녕하세요, 부기님! 앱빌딩클럽 1월 멤버십 '+buttons[n].textContent+' 활동에 관심이 있어요. 모집 일정과 신청 방법을 알 수 있을까요?'
+ $('dialog textarea').value='안녕하세요, 부기님! 앱빌딩클럽 1월 멤버십 '+buttons[n].textContent+' 활동에 관심이 있어요. 모집 일정과 신청 방법을 알 수 있을까요?'
  $('#copy').textContent='문의 문구 복사'
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i))
 choices.forEach((b,i)=>b.onclick=()=>{
- const field=$('textarea')
+ const field=$('dialog textarea')
  const draft=field.value
  const old=buttons.find(button=>button.getAttribute('aria-pressed')==='true').textContent
  show(i)
@@ -30,11 +30,11 @@ show(0)
 $('#apply').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
 $('#copy').onclick=async()=>{
- const input=$('textarea')
+ const input=$('dialog textarea')
  try {await navigator.clipboard.writeText(input.value);$('#copy').textContent='복사했어요'}
  catch {input.select();$('#copy').textContent='선택한 문구를 복사해주세요'}
 }
-$('textarea').oninput=()=>$('#copy').textContent='문의 문구 복사'
+$('dialog textarea').oninput=()=>$('#copy').textContent='문의 문구 복사'
 function menu(open){
  $('#menu').setAttribute('aria-expanded',open)
  $('#nav').classList.toggle('open',open)
@@ -58,6 +58,8 @@ document.querySelectorAll('.inquiry').forEach(button=>button.onclick=()=>$('dial
 const pages = [
  ['slide-08','습관 관리와 가계부 앱에서 첫 기능을 고르는 실습 예시','12.05 · 앱빌딩클럽 1기 실습 자료'],
  ['slide-18','할 일을 추가하고 앱을 다시 열 때까지 확인하는 테스트표','12.05 · 앱빌딩클럽 1기 실습 자료'],
+ ['discussion-5','첫 사용자와 만난 경로, 다음 7일 동안 해볼 실험을 묻는 질문 3개','12월 모임 준비 자료 · 첫 사용자'],
+ ['discussion-6','결제 이유와 가격, 광고에 관한 질문 3개','12월 모임 준비 자료 · 수익화'],
  ['goal','출시, 수익, 유료 전환 중 한 가지 목표 적기','12.12 · 1인 앱 개발자 모임 발표 자료']
 ]
 const tabs = [...document.querySelectorAll('.albumtabs button')]
@@ -68,3 +70,16 @@ tabs.forEach((tab,i)=>tab.onclick=()=>{
   $('#slide').src=$('#original').href=$('#enlarge').href='assets/'+name+'.png'
   $('figcaption span').textContent=date
 })
+
+$('#save-note').onclick = () => {
+ const fields = [...document.querySelectorAll('.note-grid textarea')]
+ const notes = fields.map(field => field.labels[0].textContent.trim() + '\n' + (field.value.trim() || '______________________'))
+ const file = new Blob(['\uFEFF앱빌딩클럽 · 동료 테스트 기록지\n\n' + notes.join('\n\n')], {type:'text/plain;charset=utf-8'})
+ const link = document.createElement('a')
+ link.download = '앱빌딩클럽-동료테스트.txt'
+ link.href = URL.createObjectURL(file)
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+}
