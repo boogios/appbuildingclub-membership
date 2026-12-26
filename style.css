@@ -270,3 +270,12 @@ dialog a.btn{margin-top:4px}
   .albumtabs button { padding:9px 12px; font-size:14px; }
 }
 .copy .more.inquiry { display:inline-flex; color:#174dc4; padding:10px 0; }
+
+#program .switch { margin-top:24px; }
+#weeks .change-plan { display:inline-block; margin-bottom:14px; color:#174dc4; font-weight:700; }
+#together { border-bottom:1px solid #e1e9f3; }
+#weeks #rows span { white-space:normal; }
+@media(max-width:480px) {
+  #weeks #rows span { margin-left:0; }
+  .facts strong { line-height:1.45; }
+}
