@@ -1,0 +1,35 @@
+const $ = s => document.querySelector(s)
+const tracks = [
+ ['첫 출시를 준비하고 있어요','만들고 있는 앱을 동료에게 처음 건네보세요. 설명 없이도 핵심 기능을 쓸 수 있는지 함께 확인하고, 막힌 부분을 고쳐요.','테스트 버전 또는 심사 제출 자료','modi-dev-04','앱에서 꼭 필요한 기능 하나 정하기','동료가 앱을 처음 쓰는 모습 관찰하기','발견한 오류를 고치고 배포 준비하기','작동하는 앱 시연과 출시 계획 공유'],
+ ['출시한 앱을 더 키우고 싶어요','다운로드부터 첫 사용, 결제까지 어디에서 사용자가 망설이는지 살펴봐요. 화면 하나를 바꾸고 반응을 비교해요.','개선 전후 화면과 실험 기록','modi-business-03','바꾸고 싶은 화면과 현재 수치 기록하기','동료가 화면에서 망설인 이유 듣기','화면 하나를 바꾸고 반응 살펴보기','전후 화면 시연과 다음 실험 공유']
+]
+const buttons = [...document.querySelectorAll('.switch button')]
+const dates = ['1. 6 (수)','1. 13 (수)','1. 20 (수)','1. 30 (토)']
+function show(n){
+ const t=tracks[n]
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ $('.track h3').textContent=t[0]
+ $('.track p').textContent=t[1]
+ $('.track strong').textContent='4주 후 남는 것  ·  '+t[2]
+ $('.track img').src='assets/'+t[3]+'.png'
+ $('#rows').innerHTML=dates.map((d,i)=>`<div><em>${i+1}주 차</em><strong>${t[i+4]}</strong><span>${d}　${i===3?'14:00–16:00':'21:00–22:30'}</span></div>`).join('')
+ $('textarea').value='안녕하세요, 부기님! 앱빌딩클럽 1월 멤버십 '+buttons[n].textContent+' 활동에 관심이 있어요. 모집 일정과 신청 방법을 알 수 있을까요?'
+ $('#copy').textContent='문의 문구 복사'
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+$('#apply').onclick=()=>$('dialog').showModal()
+$('#close').onclick=()=>$('dialog').close()
+$('#copy').onclick=async()=>{
+ const input=$('textarea')
+ try {await navigator.clipboard.writeText(input.value);$('#copy').textContent='복사했어요'}
+ catch {input.select();$('#copy').textContent='선택한 문구를 복사해주세요'}
+}
+$('textarea').oninput=()=>$('#copy').textContent='문의 문구 복사'
+function menu(open){
+ $('#menu').setAttribute('aria-expanded',open)
+ $('#nav').classList.toggle('open',open)
+ $('#menu').textContent=open?'×':'☰'
+}
+document.addEventListener('click',e=>menu(e.target===$('#menu')&&!$('#nav').classList.contains('open')))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
