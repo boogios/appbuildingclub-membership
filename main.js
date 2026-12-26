@@ -33,3 +33,25 @@ function menu(open){
 }
 document.addEventListener('click',e=>menu(e.target===$('#menu')&&!$('#nav').classList.contains('open')))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+
+const lessons = [
+ $('#lesson').textContent,
+ '오른쪽 아래 +를 누르면 기록 화면이 열려요. 금액을 적고 어디서 저장할지 물어보세요. 화면 위와 아래 중 어디를 먼저 보나요?',
+ '“저장 버튼이 아래에 있을 줄 알았어요”라는 답을 들었다면, 버튼을 아래로 옮긴 시안을 만들어 다른 동료와 다시 테스트해 보세요.'
+]
+const steps = [...document.querySelectorAll('.steps button')]
+steps.forEach((button,index)=>button.onclick=()=>{
+  steps.forEach((step,i)=>step.setAttribute('aria-pressed',i===index))
+  $('#lesson').textContent=lessons[index]
+  $('.phones').dataset.step=index
+})
+document.querySelectorAll('.inquiry').forEach(button=>button.onclick=()=>$('dialog').showModal())
+const visible = new Set()
+const observer = new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(isIntersecting)visible.add(target)
+    else visible.delete(target)
+  }
+  $('.dock').hidden=visible.size>0
+})
+document.querySelectorAll('.sky,#price,.closing').forEach(section=>observer.observe(section))
