@@ -55,16 +55,6 @@ steps.forEach((button,index)=>button.onclick=()=>{
   $('.phones').dataset.step=index
 })
 document.querySelectorAll('.inquiry').forEach(button=>button.onclick=()=>$('dialog').showModal())
-const visible = new Set()
-const observer = new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-    if(isIntersecting)visible.add(target)
-    else visible.delete(target)
-  }
-  $('.dock').hidden=visible.size>0
-})
-document.querySelectorAll('.sky,#price,.closing').forEach(section=>observer.observe(section))
-
 const pages = [
  ['slide-08','습관 관리와 가계부 앱에서 첫 기능을 고르는 실습 예시','12.05 · 앱빌딩클럽 1기 실습 자료'],
  ['slide-18','할 일을 추가하고 앱을 다시 열 때까지 확인하는 테스트표','12.05 · 앱빌딩클럽 1기 실습 자료'],

@@ -1,0 +1,96 @@
+.club{--ink:#0c1b38;--blue:#1c58ec;--line:#e2e8f2;--g:clamp(20px,2.6vw,38px)}
+.club .wrap{width:min(90%,1160px)}
+.club .btn{border-radius:80px}
+.club .sky{background:linear-gradient(120deg,#e6f4ff,#cfe7ff);position:relative}
+.sky:before,.sky:after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:31%;background:radial-gradient(ellipse 11% 99% at 0 120%,#ffffffb0 99%,transparent),radial-gradient(ellipse 7% 72% at 12% 117%,#ffffff95 99%,transparent),radial-gradient(ellipse 9% 74% at 46% 118%,#ffffffb0 99%,transparent),radial-gradient(ellipse 8% 60% at 36% 120%,#ffffff80 99%,transparent),radial-gradient(ellipse 13% 95% at 102% 100%,#ffffffb0 99%,transparent),radial-gradient(ellipse 9% 62% at 90% 120%,#ffffff95 99%,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
+.sky:after{display:none}
+.club .hero{position:relative;min-height:0;padding:32px 0 38px;grid-template-columns:50% 50%}
+.club h1{font-size:clamp(44px,5.38vw,70px);margin:0 0 20px;line-height:1.14}
+.club .copy p{margin-bottom:24px;line-height:1.55}
+.club .art{aspect-ratio:1.32;left:0}
+.club .heroimg{width:53%;top:9%;left:23%;transform:none}
+.club .ground{width:43%;left:27%;bottom:10%}
+.ring{inset:10% 1% 14%;border:2px dashed #8cbbff;border-radius:50%;transform:rotate(-9deg)}
+.float{width:12%;border-radius:24%;box-shadow:0 7px 14px #0a40841f;transform:rotate(var(--angle,-9deg));aspect-ratio:1;object-fit:cover}
+.f0{left:17%;top:4%}.f1{right:11%;top:2%;--angle:14deg}.f2{right:0;top:37%}.f3{right:9%;bottom:14%;--angle:12deg}.f4{left:4%;bottom:13%;--angle:10deg}.f5{left:0;top:39%}
+.club .spark{width:5%}.club .s1{left:36%;top:0}.club .s2{left:19%;bottom:53%}.club .s3{right:24%;top:28%}
+.page h2,.club dialog h2{font-size:clamp(25px,2.65vw,35px);margin:0;letter-spacing:-.055em}
+.page p{font-size:17px}
+#news,.pair{padding:42px 0;border-bottom:1px solid var(--line)}
+.stories,.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.stories{margin-top:24px}
+.stories button{padding:0;text-align:left}
+.stories .cover{width:100%;position:relative;display:flex;align-items:center;aspect-ratio:2.24;overflow:hidden;border-radius:24px;background:linear-gradient(140deg,#e6f5ff,#bfe0ff);padding-left:6%}
+.cover span{font-size:clamp(23px,3vw,39px);font-weight:800;letter-spacing:-.055em;line-height:1.22;z-index:1}
+.cover img{width:45%;position:absolute;bottom:-10%;right:3%;transition:transform .25s}
+.cover:hover img{transform:translateY(-4%)}
+.stories .lemon{background:linear-gradient(125deg,#fff8d4,#ffed9f)}
+.stories time{display:block;margin-top:17px;font-size:14px;color:#586882}
+.stories h3{font-size:clamp(19px,1.9vw,25px);margin:4px 0}
+.stories h3 button{font-weight:700}
+.stories h3 button:hover{color:var(--blue)}
+.pair{gap:calc(var(--g)*2)}
+.pair section{min-width:0}
+.heading,.about,#join{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.heading a,.about a,.club dialog a{font-size:16px;color:#134dc8;font-weight:700}
+.club .icons{grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:24px;animation:none}
+.club .icons img{max-width:72px}
+.club .icons a{gap:6px;font-size:14px}
+.about{position:relative}
+.about:before{content:'';position:absolute;left:calc(-1 * var(--g));height:100%;width:1px;background:var(--line)}
+.about img{width:34%;border-radius:50%;background:#e8f5ff}
+.about p{margin:12px 0}
+.bottom{border:none}
+.bottom p{font-size:15px;margin:9px 0 17px}
+.links,.agenda{border:1px solid #d9e2ee;border-radius:16px;overflow:hidden}
+.links a{display:flex;align-items:center;gap:14px;padding:13px 18px;font-weight:600;font-size:16px}
+.links a:hover{background:#eff6ff}
+.links a+a,tr+tr{border-top:1px solid var(--line)}
+.links a:not([download]):after{content:'↗';margin-left:auto;color:#526887}
+.links b{color:var(--blue);font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+td,th{padding:9px 14px}
+th{background:#f1f5fb;font-size:14px}
+td:last-child{color:#1857cf;font-weight:600;font-size:14px}
+#schedule small{display:block;margin-top:9px;font-size:14px}
+#join{background:#e0f1ff;border-radius:26px;overflow:hidden;padding:34px 5% 34px 22%;position:relative;margin-bottom:50px}
+#join img{position:absolute;left:3%;bottom:-17%;width:17%}
+#join h2{font-size:clamp(23px,2.45vw,32px);margin-bottom:9px}
+#join .btn{font-size:17px;padding:14px 23px}
+.club dialog{max-height:85dvh;width:min(92%,640px);text-align:left;padding:35px 28px}
+.club dialog form button{position:absolute;top:8px;right:12px;font-size:28px}
+.club dialog h2{margin-top:12px}
+.club dialog img{display:block;width:100%;margin:18px 0;border:1px solid var(--line)}
+@media(max-width:1000px){
+ .about img{width:27%}.page p{font-size:16px}.club .icons a{font-size:12px}
+ #join{padding-left:19%;padding-right:3%}#join img{left:1%;bottom:0}
+}
+@media(max-width:820px){
+ .club .hero{padding:38px 0 4px}
+ .club h1{font-size:clamp(33px,10.3vw,54px);margin-bottom:16px}
+ .club .copy p{font-size:clamp(13px,3.9vw,18px);margin-bottom:18px}
+ .club .art{width:min(100%,425px);margin-top:21px}
+ .pair,.stories{grid-template-columns:1fr;gap:32px}
+ #news,.pair{padding:32px 0}
+ .stories{margin-top:17px}
+ .cover span{font-size:clamp(23px,6.2vw,36px)}
+ .stories time{margin-top:12px}
+ .about:before{display:none}
+ .about img{width:25%}
+ .about p,.stories p{font-size:15px}
+ .heading a,.about a{font-size:14px}
+ .club .icons{gap:17px 4px}
+ td,th{padding:9px 8px;font-size:14px}
+ .links a{font-size:15px;gap:9px;padding:13px}
+ #join{display:block;padding:26px 18px 36px;margin-bottom:30px;border-radius:18px}
+ #join p{font-size:14px}
+ #join img{left:auto;right:1%;width:29%;max-width:128px;bottom:-8%}
+ #join .btn{margin-top:18px;font-size:15px;padding:12px 16px}
+}
+@media(max-width:360px){.club .icons a{font-size:10px}.about img{display:none}.club .copy p{font-size:13px}.links a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}}
+.club .icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+.club .icons a{min-width:0}
+.club .icons img{width:min(80%,72px);aspect-ratio:1;object-fit:cover}
+.club h1{font-size:clamp(40px,5.12vw,67px)}
+@media(max-width:820px){.club h1{font-size:clamp(31px,10vw,54px)}}
