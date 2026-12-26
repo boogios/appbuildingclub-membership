@@ -7,7 +7,7 @@
 <title>앱빌딩클럽 멤버십 | 내 앱을 함께 키우는 4주</title>
 <meta name="description" content="내 앱을 직접 써볼 동료와 매주 만나요. 출시 준비와 운영·성장 중 내 앱에 맞는 4주 일정과 참가비, 참여 조건을 확인하세요.">
 <link rel="icon" href="assets/modi.png">
-<link rel="stylesheet" href="style.css?v=roles1">
+<link rel="stylesheet" href="style.css?v=club3">
 </head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -17,16 +17,16 @@
 <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8m-4-3v3m-2-8 5-3-5-3z"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M6 18 3 21v-9a9 9 0 1 1 3 6Z"/><path d="M8 10h8m-8 4h5"/></symbol>
 </svg>
-<header><div class="wrap bar"><a class="brand" href="./"><span><img src="assets/modi.png" alt=""></span>앱빌딩클럽</a>
-<nav id="nav"><a href="#program">활동 선택</a><a href="#weeks">4주 일정</a><a href="#together">소그룹</a><a href="#price">참여 안내</a><a href="#faq">FAQ</a></nav>
-<a class="btn small" href="./">클럽 홈</a><button id="menu" aria-label="메뉴" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<header><div class="wrap bar"><a class="brand" href="index.html"><span><img src="assets/modi.png" alt=""></span>앱빌딩클럽</a>
+<nav id="nav" aria-label="멤버십"><a href="#program">활동 선택</a><a href="#weeks">4주 일정</a><a href="#together">소그룹</a><a href="#mentoring">멘토링 후기</a><a href="#price">참여 안내</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="index.html">클럽 홈</a><button id="menu" aria-label="메뉴" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main>
 <section class="sky"><div class="wrap hero">
 <div class="copy"><div class="tag"><i></i>2027년 1월 시즌 모집 예정</div>
 <h1>앱빌딩클럽<br><em>멤버십</em></h1>
-<p>첫 출시를 준비하거나, 다음 업데이트를 고민할 때<br>3~4명이 매주 만나 한 화면씩 고쳐요.</p>
-<a class="btn" href="#program">내 앱에 맞는 4주 보기 ↓</a>
-<button class="more inquiry">1월 사전 문의 ↗</button></div>
+<p>3~4명이 매주 서로의 앱을 써보고<br>4주 뒤 바뀐 화면을 보여줘요.</p>
+<a class="btn" href="#program">4주 계획 고르기 ↓</a>
+<button class="more inquiry">사전 문의</button></div>
 <div class="art" aria-hidden="true">
 <svg class="orbit" viewBox="0 0 540 480"><ellipse cx="267" cy="255" rx="269" ry="117" transform="rotate(-24 267 255)" fill="none" stroke="#8fbdfe" stroke-width="2" stroke-dasharray="6 7"/></svg>
 <div class="ground"></div><img class="heroimg" src="assets/modi-dev-01.png" alt="">
@@ -35,45 +35,95 @@
 <div class="tile tick"><svg viewBox="0 0 48 48"><path d="m10 24 10 10 19-21"/></svg></div>
 <b class="spark s1"></b><b class="spark s2"></b><b class="spark s3"></b><b class="dot d1"></b><b class="dot d2"></b>
 </div></div></section>
-<div class="wrap fit"><strong>직접 수정할 수 있는 앱 화면이나 테스트 버전을 가져오세요.</strong><a href="./#library">아직 아이디어 단계라면 무료 자료부터 →</a></div>
+<div class="wrap fit"><strong>직접 고칠 수 있는 화면이나 테스트 버전을 가져오세요.</strong><a href="index.html#practice">아이디어만 있다면 무료 실습부터 →</a></div>
 <div class="wrap facts">
 <div><svg><use href="#calendar"/></svg><span>한 시즌<strong>4주 · 99,000원</strong></span></div>
 <div><svg><use href="#people"/></svg><span>모집 인원<strong>최대 16명</strong></span></div>
 <div><svg><use href="#screen"/></svg><span>정기 모임<strong>온라인 3회 + 데모데이</strong></span></div>
 <div><svg><use href="#chat"/></svg><span>소그룹<strong>3~4명씩 활동</strong></span></div>
 </div>
-<section id="program" class="wrap block"><em>프로그램</em><h2>4주 뒤에 무엇을 보여주고 싶나요?</h2>
-<p>활동을 고르면 주차별 일정과 마지막 날에 공유할 결과가 바뀌어요.</p>
+<section id="program" class="wrap block"><em>프로그램</em><h2>지금 내 앱에 필요한 건 뭘까요?</h2>
+<p>목표를 고르면 첫 모임 준비물과 매주 할 일을 볼 수 있어요.</p>
 <div class="switch" role="group" aria-label="참여할 활동"><button aria-pressed="true">출시 준비</button><button aria-pressed="false">운영·성장</button></div>
-<div class="track" aria-live="polite"><div><h3></h3><p></p><strong></strong></div><img alt=""></div>
+<div class="track" aria-live="polite" aria-atomic="true">
+<div>
+<h3>처음 보는 사람도 쓸 수 있을까요?</h3>
+<p>동료에게 핵심 기능 하나를 써달라고 부탁해요. 어디에서 멈췄는지 확인하고 출시 전에 고칠 순서를 정해요.</p>
+<dl>
+<div><dt>첫날 준비물</dt><dd id="prep">직접 눌러볼 수 있는 화면 하나</dd></div>
+<div><dt>4주 뒤 목표</dt><dd id="goal">테스트 버전 또는 심사 제출 자료</dd></div>
+</dl>
+<a class="plan-link" href="#weeks">주차별 일정 보기 ↓</a>
+</div>
+<img src="assets/modi-dev-04.png" alt="">
+</div>
 </section>
 <section class="light" id="weeks"><div class="wrap block"><em>4주 일정</em><h2><span id="plan-name">출시 준비</span> · 주차별 활동</h2><p>2027년 1월 예정 일정 · 한국 시간 기준</p>
-<div id="rows"></div><a class="change-plan" href="#program">다른 활동과 비교하기 ↑</a><p class="note">수요일은 온라인으로 만나요. 마지막 토요일은 서울 현장과 온라인에서 함께해요.<br> 일정과 장소는 모집을 시작할 때 확정해요.</p></div></section>
+<div id="rows" aria-live="polite"></div>
+<noscript><p>1월 6일, 13일, 20일 수요일 저녁 9시에 온라인으로 만나요. 30일 토요일 오후 2시에는 데모데이가 열릴 예정이에요.</p></noscript>
+<a class="change-plan" href="#program">다른 계획과 비교하기 ↑</a><p class="note">수요일 세 번은 온라인으로, 마지막 토요일은 서울 현장이나 온라인으로 만나요.<br> 일정과 장소는 모집을 시작할 때 확정해요.</p></div></section>
 <section id="together" class="wrap block">
 <em>멤버의 일주일</em>
-<h2>내 앱을 보여주고<br>동료의 첫 사용자가 돼요</h2>
-<p>수요일 모임 전후로 디스코드에서 이야기를 이어가요.<br>화요일과 금요일에는 부기가 공용 질문에 답해요.</p>
+<h2>한 주에 한 화면씩<br>어떻게 고칠까요?</h2>
+<p>화요일과 금요일에는 부기가 디스코드에서 질문에 답해요.</p>
 <div class="trio">
-<article><img loading="lazy" src="assets/modi-emotion-08.png" alt=""><h3>월요일엔 질문 하나</h3><p>“기능을 더 넣을까, 이대로 출시할까?” 고민 중인 화면을 3~4명이 함께하는 디스코드 방에 올려요.</p></article>
-<article><img loading="lazy" src="assets/modi-dev-07.png" alt=""><h3>수요일엔 서로의 앱</h3><p>설명 없이 동료에게 앱을 건네보세요. 예상과 다르게 누른 버튼 하나가 다음 업데이트의 힌트가 돼요.</p></article>
-<article><img loading="lazy" src="assets/modi-social-01.png" alt=""><h3>일요일엔 달라진 화면</h3><p>이번 주에 바꾼 화면과 아직 풀리지 않은 질문을 남겨요. 다음에 만나면 그 이야기부터 이어가요.</p></article>
+<article><img loading="lazy" src="assets/modi-emotion-08.png" alt=""><h3>월요일엔 질문 하나</h3><p>“저장 버튼이 잘 보이나요?” 확인하고 싶은 화면과 질문을 소그룹 디스코드에 올려요.</p></article>
+<article><img loading="lazy" src="assets/modi-dev-07.png" alt=""><h3>수요일엔 앱 바꿔 쓰기</h3><p>동료가 앱을 처음 열고 어디를 누르는지 지켜봐요. 내 예상과 달랐다면 이유를 물어봐요.</p></article>
+<article><img loading="lazy" src="assets/modi-social-01.png" alt=""><h3>일요일엔 달라진 화면</h3><p>고친 화면과 아직 풀리지 않은 질문을 남겨요. 다음 모임은 그 질문부터 시작해요.</p></article>
 </div></section>
-<section class="wrap block seasons"><em>마지막 토요일 · 데모데이</em>
-<h2>고치기 전과 후를<br>3분 동안 보여줘요</h2>
-<p>서울 현장이나 온라인에서 다른 조의 동료들과 만나요.<br>아래는 메모 앱을 가져왔을 때의 발표 예시예요.</p>
-<div class="road">
-<div><em>처음 만든 화면</em><h3>메모를 써볼래요?</h3><p>처음 화면을 보여주고 설명 없이 메모 한 줄을 저장해 달라고 부탁했어요.</p></div>
-<div><em>동료의 행동</em><h3>저장은 어디서 하죠?</h3><p>동료는 글을 다 쓴 뒤 화면 아래를 살폈어요. 저장 버튼은 오른쪽 위에 있었어요.</p></div>
-<div><em>고친 화면</em><h3>버튼을 내려봤어요</h3><p>키보드 바로 위로 저장 버튼을 옮겼어요. 다음엔 다른 조의 동료도 바로 찾는지 볼 거예요.</p></div></div>
-<small>한 시즌만 참여해도 좋아요. 다음 시즌에는 다른 목표를 세우거나 쉬어도 괜찮아요.</small></section>
-<div class="wrap fit" id="host"><div><strong>모임 진행 · 1인 앱 개발자 부기</strong><br>동료들과 살펴봐도 막히는 화면이 있다면 그룹 리뷰에 가져오세요. 부기가 한 사람당 10분씩 함께 봐요.</div><a href="https://boogios-studio.vercel.app/" target="_blank" rel="noopener">부기 소개와 만든 앱 ↗</a></div>
-<section id="price" class="light"><div class="wrap block"><em>참여 안내</em><h2>1월, 내 앱을 함께 키울 동료를 만나요</h2>
+<section class="wrap block seasons" id="demo" aria-labelledby="demo-title">
+<em>마지막 토요일 · 데모데이</em>
+<h2 id="demo-title">3분 발표, 이렇게 준비해요</h2>
+<p>처음 만든 화면과 동료가 멈칫한 곳, 고친 이유를 다른 조에 보여줘요.</p>
+<figure class="demo-compare">
+<figcaption>발표 예시 · 메모 앱의 저장 버튼</figcaption>
+<div class="comparison">
+<div class="sample-note">
+<div class="sample-screen" aria-hidden="true">
+<div class="sample-bar"><span>‹　메모</span><b>저장</b></div>
+<div class="sample-paper"><strong>이번 주 읽을 책</strong><span>잠들기 전에 10쪽 읽기</span></div>
+<div class="sample-tools"><span>Aa　 ☷　 ＋</span></div>
+</div>
+<h3>저장 버튼을 한참 찾았어요</h3>
+<p>버튼은 오른쪽 위에 있었는데, 동료는 글을 다 쓰고 키보드 위쪽을 먼저 살폈어요.</p>
+</div>
+<div class="sample-note">
+<div class="sample-screen" aria-hidden="true">
+<div class="sample-bar"><span>‹　메모</span></div>
+<div class="sample-paper"><strong>이번 주 읽을 책</strong><span>잠들기 전에 10쪽 읽기</span></div>
+<div class="sample-tools"><span>Aa　 ☷　 ＋</span><b>저장</b></div>
+</div>
+<h3>버튼을 키보드 위로 옮겼어요</h3>
+<p>다음에는 이 화면을 처음 보는 동료에게 메모를 써달라고 부탁해 볼 거예요. 이번엔 바로 저장할 수 있을까요?</p>
+</div>
+</div>
+</figure>
+</section>
+<section id="host" class="wrap mentor" aria-labelledby="mentor-heading">
+<div class="mentor-intro">
+<div><em>모임 진행 · 1인 앱 개발자 부기</em>
+<h2 id="mentor-heading">한 사람당 10분씩, 내 앱 리뷰</h2>
+<p>시즌 중 한 번, 그룹 리뷰에서 부기와 내 앱을 함께 봐요. 동료들과 테스트한 화면을 가져오면 어디부터 손볼지 짚어드려요.</p></div>
+<a href="https://boogios-studio.vercel.app/" target="_blank" rel="noopener">부기 소개와 만든 앱 ↗</a>
+</div>
+<div id="mentoring" class="mentor-reviews">
+<h3>부기의 1:1 앱 개발 멘토링 후기</h3>
+<p>개인 멘토링을 받은 분들이 남긴 글을 발췌했어요. 멤버십에서는 동료들과 함께 앱을 리뷰해요.</p>
+<div class="quote-list">
+<figure><figcaption>기획 방향을 정할 때</figcaption><blockquote>“막연했던 앱 개발 기획이었는데, 매니페스트 작성을 통해 서비스의 본질과 방향성을 잡아주신 덕분에 머릿속이 정말 명쾌해졌습니다.”</blockquote></figure>
+<figure><figcaption>AI 도구를 고를 때</figcaption><blockquote>“저처럼 처음 앱개발을 접하시는분이라면, 기획안 제작부터, 앱구체화에 필요한 ai에이전트 사용 방법 및 추천프로그램 도움이 많이 됐습니다.”</blockquote></figure>
+<figure><figcaption>혼자 하다 막혔을 때</figcaption><blockquote>“비전문가 입장에서 이해하기 쉽게 설명해주셔서 그동안 막혀있던 부분들이 많이 해소되었습니다 :)”</blockquote></figure>
+</div>
+<a href="https://boogios-studio.vercel.app/appbuildingclub/#reviews" target="_blank" rel="noopener">1기 페이지에서 멘토링 후기 더 보기 ↗</a>
+</div>
+</section>
+<section id="price" class="light"><div class="wrap block"><em>2027년 1월 · 모집 예정</em><h2>참가비와 활동 안내</h2>
 <div class="price"><div><h3>앱빌딩클럽 멤버십</h3><div class="amount">99,000원 <small>/ 4주</small></div>한 시즌씩 신청해요. 자동 결제는 없어요.</div>
 <ul><li>3~4인 소그룹에서 서로의 앱 테스트</li><li>온라인 90분씩 3회와 데모데이 2시간</li><li>부기의 앱 리뷰 1회 (그룹에서 10분)</li><li>화·금요일 디스코드 질문 답변</li></ul>
-<button class="btn" id="apply">사전 참여 문의하기 <svg><use href="#arrow"/></svg></button>
-<small>12~16명 모집 예정 · 지금은 문의만 가능해요.</small></div></div></section>
+<button class="btn" id="apply">1월 시즌 문의하기 <svg><use href="#arrow"/></svg></button>
+<small>12~16명 모집 예정 · 지금은 사전 문의만 받아요.</small></div></div></section>
 <section id="faq" class="wrap block"><em>FAQ</em><h2>자주 묻는 질문</h2>
-<details><summary>아이디어만 있으면 어디서 시작하나요?</summary>먼저 <a href="./#library">무료 자료실</a>에서 첫 기능을 정하고 <a href="./#peer-test">동료 테스트</a>를 해보세요. 멤버십은 직접 수정할 화면이나 테스트 버전이 준비된 뒤에 참여할 수 있어요.</details>
+<details><summary>아이디어만 있으면 어디서 시작하나요?</summary>먼저 <a href="index.html#library">무료 자료실</a>에서 첫 기능을 정하고 <a href="index.html#peer-test">동료 테스트</a>를 해보세요. 멤버십은 직접 수정할 화면이나 테스트 버전이 준비된 뒤에 참여할 수 있어요.</details>
 <details><summary>앱을 출시한 적이 없어도 괜찮나요?</summary>네. 작업 중인 앱 화면이나 테스트 버전이 있고, 직접 기능을 수정할 수 있다면 참여할 수 있어요. iOS와 Android 모두 환영해요. 개발 환경 설치부터 배우는 입문 수업은 포함되지 않아요.</details>
 <details><summary>온라인으로만 참여할 수 있나요?</summary>네. 데모데이에도 온라인으로 화면을 공유할 수 있어요. 내 리뷰 순서에 참석하기 어렵다면 2분 이내의 영상과 질문 하나를 미리 남겨주세요. 댓글로 피드백을 드려요.</details>
 <details><summary>매주 1:1 멘토링을 받을 수 있나요?</summary>한 시즌에 1회, 그룹 모임에서 부기가 각자의 앱을 10분씩 리뷰해요. 공용 질문은 화요일과 금요일에 모아 답변해요. 별도 개인 상담이나 개발 대행은 제공하지 않아요.</details>
@@ -81,8 +131,8 @@
 <details><summary>참가비 외에 비용이 더 드나요?</summary>앱 개발에 쓰는 AI 도구와 스토어 개발자 등록 비용은 개인 부담이에요. 심사 승인 시점이나 수익을 보장하지 않아요.</details>
 <details><summary>신청과 환불은 어떻게 진행되나요?</summary>현재 사전 문의 단계예요. 결제 전에 일정과 장소, 취소·환불 기준을 안내해요. 결제 인원이 12명에 미달해 열리지 않으면 전액 돌려드려요.</details>
 </section>
-<section class="closing"><div class="wrap"><h2>내 앱으로 참여할 수 있을지<br>궁금한가요?</h2><p>어떤 화면을 누구에게 보여주고 싶은지 알려주세요.<br> 지금은 1월 시즌 사전 문의만 받고 있어요.</p><button class="btn inquiry">1월 멤버십 문의하기 ↗</button></div></section>
+<section class="closing"><div class="wrap"><h2>내 앱으로 참여할 수 있을까요?</h2><p>앱을 어디까지 만들었는지 알려주세요.<br> 지금 단계에 어떤 활동이 맞을지 같이 살펴볼게요.</p><button class="btn inquiry">문의 문구 준비하기</button></div></section>
 </main>
 <footer><div class="wrap bar"><strong>앱빌딩클럽</strong><a href="#top">맨 위로 ↑</a></div></footer>
-<dialog aria-labelledby="title"><button id="close" aria-label="닫기">×</button><h3 id="title">부기에게 참여 문의하기</h3><p>4주 99,000원 · 12~16명 모집 예정</p><div class="choice" role="group" aria-label="관심 있는 활동"><button aria-pressed="true">출시 준비</button><button aria-pressed="false">운영·성장</button></div><textarea aria-label="문의 문구" rows="4"></textarea><button id="copy">문의 문구 복사</button><a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/by.sangwoo">인스타그램 DM 열기 ↗</a><small>복사한 문구를 붙여 넣어 직접 보내주세요.<br>DM이 열리지 않으면 <a href="https://www.instagram.com/by.sangwoo/" target="_blank" rel="noopener">@by.sangwoo</a> 프로필에서 문의해 주세요. 문의만으로 신청이나 결제가 완료되지는 않아요.</small></dialog>
-<script src="main.js?v=roles1"></script></body></html>
+<dialog aria-labelledby="title"><button id="close" aria-label="닫기">×</button><h3 id="title">인스타그램으로 문의하기</h3><p>1월 사전 문의 · 4주 99,000원</p><div class="choice" role="group" aria-label="관심 있는 활동"><button aria-pressed="true">출시 준비</button><button aria-pressed="false">운영·성장</button></div><textarea aria-label="문의 문구" rows="4"></textarea><button id="copy">문의 문구 복사</button><a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/by.sangwoo">인스타그램 DM 열기 ↗</a><small>복사한 문구를 붙여 넣어 직접 보내주세요.<br>DM이 열리지 않으면 <a href="https://www.instagram.com/by.sangwoo/" target="_blank" rel="noopener">@by.sangwoo</a> 프로필에서 문의해 주세요. 문의만으로 신청이나 결제가 완료되지는 않아요.</small></dialog>
+<script src="main.js?v=club3"></script></body></html>

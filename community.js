@@ -18,7 +18,7 @@ document.querySelectorAll('[data-story]').forEach(button=>{
 function restoreSection(){
   if (location.hash === '#archive') location.replace('#library')
   if (location.hash === '#schedule') location.replace('membership.html#weeks')
-  if(/^#(program|weeks|host|price|faq|together)$/.test(location.hash))
+  if(/^#(program|weeks|host|price|faq|together|mentoring)$/.test(location.hash))
     location.replace('membership.html'+location.hash)
 }
 window.addEventListener('hashchange',restoreSection)
@@ -27,6 +27,12 @@ restoreSection()
 const stages = document.querySelector('.stages')
 const choices = stages.querySelectorAll('button')
 function showExample(selected) {
+  const stage = selected.getAttribute('aria-controls')
+  const plan = {test:'release', launch:'growth'}[stage]
+  const joinLink = $('#join-path')
+  joinLink.href = plan ? 'membership.html?plan=' + plan + '#program' : 'membership.html'
+  $('#club-membership').href = joinLink.getAttribute('href')
+  joinLink.textContent = plan ? (plan === 'release' ? '출시 준비 4주 보기 →' : '운영·성장 4주 보기 →') : '멤버십 살펴보기 →'
   choices.forEach(button => {
     const active = button === selected
     button.setAttribute('aria-pressed', String(active))
@@ -62,6 +68,10 @@ const pages = [
  ['goal','출시, 수익, 유료 전환 중 한 가지 목표 적기','12.12 · 1인 앱 개발자 모임 발표 자료']
 ]
 const tabs = [...document.querySelectorAll('.albumtabs button')]
+document.querySelectorAll('[data-material]').forEach(link => {
+  const index = pages.findIndex(([name]) => name === link.dataset.material)
+  link.addEventListener('click', () => tabs[index]?.click())
+})
 tabs.forEach((tab,i)=>tab.onclick=()=>{
   const [name,alt,date] = pages[i]
   tabs.forEach((item,j)=>item.setAttribute('aria-pressed',i===j))
@@ -70,9 +80,31 @@ tabs.forEach((tab,i)=>tab.onclick=()=>{
   $('figcaption span').textContent=date
 })
 
+const fields = [...document.querySelectorAll('.note-grid textarea')]
+const sample = fields.map(field => field.placeholder)
+const guide = $('#note-guide')
+const defaultGuide = guide.textContent
+const weekly = $('#weekly')
+let includeChecklist = false
+function prepareNote(fromWeekly) {
+  includeChecklist = fromWeekly
+  const {task, observation, question} = weekly.dataset
+  const prompts = fromWeekly ? [task, observation, question] : sample
+  fields.forEach((field, i) => field.placeholder = prompts[i])
+  guide.textContent = fromWeekly
+    ? '체크한 항목도 기록지에 함께 저장돼요. 동료가 실제로 한 행동을 적어보세요.'
+    : defaultGuide
+}
+$('#weekly-record').addEventListener('click', () => prepareNote(true))
+$('.record-link').addEventListener('click', () => prepareNote(false))
+
 $('#save-note').onclick = () => {
- const fields = [...document.querySelectorAll('.note-grid textarea')]
  const notes = fields.map(field => field.labels[0].textContent.trim() + '\n' + (field.value.trim() || '______________________'))
+ if (includeChecklist) {
+   const checks = [...weekly.querySelectorAll('input')].map(input =>
+     (input.checked ? '☑ ' : '☐ ') + input.labels[0].textContent.trim())
+   notes.unshift(weekly.querySelector('legend strong').textContent.trim() + '\n' + checks.join('\n'))
+ }
  const file = new Blob(['\uFEFF앱빌딩클럽 · 동료 테스트 기록지\n\n' + notes.join('\n\n')], {type:'text/plain;charset=utf-8'})
  const link = document.createElement('a')
  link.download = '앱빌딩클럽-동료테스트.txt'
@@ -83,16 +115,19 @@ $('#save-note').onclick = () => {
  setTimeout(() => URL.revokeObjectURL(link.href), 30000)
 }
 
-const weekly = $('#weekly')
 function refreshWeekly() {
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)
   const current = today >= weekly.dataset.weekStart && today <= weekly.dataset.weekEnd
   $('#weekly-title').textContent = current ? '이번 주 앱빌딩클럽' : '앱빌딩클럽 지난 소식'
-  $('#weekly-jump').textContent = current ? '이번 주 소식 보기 ↓' : '클럽 소식 보기 ↓'
+  $('#weekly-jump').textContent = current ? '이번 주 소식 ↓' : '지난 소식 보기 ↓'
   const checked = weekly.querySelectorAll('input:checked').length
-  weekly.querySelector('output').textContent = checked + ' / 3 확인'
+  const total = weekly.querySelectorAll('input').length
+  weekly.querySelector('output').textContent = checked + ' / ' + total + ' 확인'
 }
-weekly.addEventListener('change', refreshWeekly)
+weekly.addEventListener('change', () => {
+  refreshWeekly()
+  prepareNote(true)
+})
 window.addEventListener('pageshow', refreshWeekly)
 document.addEventListener('visibilitychange', refreshWeekly)
 refreshWeekly()
