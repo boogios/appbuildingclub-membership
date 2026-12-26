@@ -15,6 +15,10 @@ document.querySelectorAll('[data-story]').forEach(button=>{
     story.scrollTop=0
   }
 })
+// Close the story before moving to a practice on the page behind it.
+document.querySelectorAll('dialog a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => link.closest('dialog').close())
+})
 function restoreSection(){
   if (location.hash === '#archive') location.replace('#library')
   if (location.hash === '#schedule') location.replace('membership.html#weeks')
@@ -30,7 +34,7 @@ function showExample(selected) {
   const stage = selected.getAttribute('aria-controls')
   const plan = {test:'release', launch:'growth'}[stage]
   const joinLink = $('#join-path')
-  joinLink.href = plan ? 'membership.html?plan=' + plan + '#program' : 'membership.html'
+  joinLink.href = plan ? 'membership.html?plan=' + plan + '#start' : 'membership.html'
   $('#club-membership').href = joinLink.getAttribute('href')
   joinLink.textContent = plan ? (plan === 'release' ? '출시 준비 4주 보기 →' : '운영·성장 4주 보기 →') : '멤버십 살펴보기 →'
   choices.forEach(button => {
@@ -51,8 +55,8 @@ revealHostApps()
 
 const lessons = [
  $('#lesson').textContent,
- '오른쪽 아래 +를 누르면 기록 화면이 열려요. 금액을 적고 어디서 저장할지 물어보세요. 화면 위와 아래 중 어디를 먼저 보나요?',
- '“저장 버튼이 아래에 있을 줄 알았어요”라는 답을 들었다면, 버튼을 아래로 옮긴 시안을 만들어 다른 동료와 다시 테스트해 보세요.'
+ '오른쪽 아래 +를 누르면 기록 화면이 열려요. 24,000원을 적고 나면 어디를 눌러 저장할까요?',
+ '“저장 버튼이 아래에 있을 줄 알았어요.” 이런 얘기를 들었다면 버튼을 아래로 옮겨서 다른 분께도 보여주세요.'
 ]
 const steps = [...document.querySelectorAll('.steps button')]
 steps.forEach((button,index)=>button.onclick=()=>{
@@ -92,7 +96,7 @@ function prepareNote(fromWeekly) {
   const prompts = fromWeekly ? [task, observation, question] : sample
   fields.forEach((field, i) => field.placeholder = prompts[i])
   guide.textContent = fromWeekly
-    ? '체크한 항목도 기록지에 함께 저장돼요. 동료가 실제로 한 행동을 적어보세요.'
+    ? '위에서 체크한 내용도 같이 저장돼요.'
     : defaultGuide
 }
 $('#weekly-record').addEventListener('click', () => prepareNote(true))
@@ -118,7 +122,7 @@ $('#save-note').onclick = () => {
 function refreshWeekly() {
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)
   const current = today >= weekly.dataset.weekStart && today <= weekly.dataset.weekEnd
-  $('#weekly-title').textContent = current ? '이번 주 앱빌딩클럽' : '앱빌딩클럽 지난 소식'
+  $('#weekly-title').textContent = current ? '이번 주 앱빌딩클럽' : '지난 앱빌딩클럽 소식'
   $('#weekly-jump').textContent = current ? '이번 주 소식 ↓' : '지난 소식 보기 ↓'
   const checked = weekly.querySelectorAll('input:checked').length
   const total = weekly.querySelectorAll('input').length

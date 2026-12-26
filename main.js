@@ -2,21 +2,23 @@ const $ = s => document.querySelector(s)
 const tracks = [
   {
     key: 'release',
-    title: '처음 보는 사람도 쓸 수 있을까요?',
-    description: '동료에게 핵심 기능 하나를 써달라고 부탁해요. 어디에서 멈췄는지 확인하고 출시 전에 고칠 순서를 정해요.',
+    title: '설명 없이도 쓸 수 있을까요?',
+    description: '동료에게 앱을 건네고 잠깐 지켜봐요. 어디서 망설였는지 물어보고, 출시 전에 고칠 곳을 정해요.',
     prepare: '직접 눌러볼 수 있는 화면 하나',
     goal: '테스트 버전 또는 심사 제출 자료',
     art: 'modi-dev-04',
-    weeks: ['앱에서 꼭 필요한 기능 하나 정하기', '동료가 처음 쓰는 모습 관찰하기', '오류를 고치고 배포 준비하기', '작동하는 앱과 출시 계획 공유하기'],
+    example: '예시  “가계부에 지출을 적는 화면까지 만들었어요.”',
+    weeks: ['앱에서 꼭 필요한 기능 하나 정하기', '동료가 처음 쓰는 모습 지켜보기', '오류를 고치고 배포 준비하기', '작동하는 앱과 출시 계획 공유하기'],
   },
   {
     key: 'growth',
-    title: '왜 한 번 쓰고 돌아오지 않을까요?',
-    description: '사용자가 망설이는 지점을 골라 동료와 원인을 짚어봐요. 화면 하나를 바꾼 뒤 반응이 달라졌는지 비교해요.',
-    prepare: '개선할 화면과 현재 사용 기록',
+    title: '어느 화면에서 망설일까요?',
+    description: '사람들이 자주 멈추는 화면을 같이 써봐요. 한 곳만 바꿔보고 반응이 어떻게 달라지는지 살펴봐요.',
+    prepare: '바꾸고 싶은 화면과 사용 기록',
     goal: '개선 전후 화면과 다음 실험 계획',
     art: 'modi-business-03',
-    weeks: ['바꾸고 싶은 화면과 현재 수치 기록하기', '동료가 화면에서 망설인 이유 듣기', '화면 한 곳을 바꾸고 반응 살펴보기', '전후 화면과 다음 실험 공유하기'],
+    example: '예시  “일기 앱을 출시했는데 첫 화면을 바꾸고 싶어요.”',
+    weeks: ['바꿀 화면과 현재 수치 기록하기', '동료가 망설인 이유 들어보기', '한 곳을 바꾸고 반응 살펴보기', '바뀐 모습과 다음 계획 나누기'],
   },
 ]
 const buttons = [...document.querySelectorAll('.switch button')]
@@ -33,7 +35,7 @@ function show(n, remember = true) {
     history.replaceState(history.state, '', url)
   }
   const label = buttons[n].textContent
-  const old = $('#plan-name').textContent
+  const previousLabel = $('#plan-name').textContent
   $('#plan-name').textContent = label
   for (const group of [buttons, choices]) {
     group.forEach((button, i) => button.setAttribute('aria-pressed', n === i))
@@ -46,11 +48,13 @@ function show(n, remember = true) {
   $('#rows').innerHTML = dates.map((date, i) =>
     `<div><em>${i+1}주 차</em><strong>${track.weeks[i]}</strong><span>${date}　${i === 3 ? '14:00–16:00' : '21:00–22:30'}</span></div>`
   ).join('')
-  // Only change the plan in the supplied greeting. Preserve a visitor's own message.
+  $('#app-example').textContent = track.example
+  const greeting = name => '안녕하세요, 부기님! 1월 ' + name + ' 모임에 관심이 있어요.'
   if (!draft.dataset.edited) {
-    draft.value = '안녕하세요, 부기님! 앱빌딩클럽 1월 멤버십 ' + label + ' 활동에 관심이 있어요. 모집 일정과 신청 방법을 알 수 있을까요?'
-  } else {
-    draft.value = draft.value.replace('1월 멤버십 ' + old + ' 활동', '1월 멤버십 ' + label + ' 활동')
+    draft.value = greeting(label) + '\n\n제 앱으로도 함께할 수 있을까요?'
+  } else if (draft.value.startsWith(greeting(previousLabel))) {
+    // Only update our greeting. Leave anything the visitor wrote in place.
+    draft.value = greeting(label) + draft.value.slice(greeting(previousLabel).length)
   }
   $('#copy').textContent = '문의 문구 복사'
 }
@@ -60,14 +64,15 @@ for (const group of [buttons, choices]) {
 }
 show(params.get('plan') === 'growth' ? 1 : 0, false)
 
-$('#close').onclick=()=>$('dialog').close()
+$('#close').onclick = () => $('dialog').close()
 $('#copy').onclick=async()=>{
- const input=$('dialog textarea')
+ const input = draft
  try {await navigator.clipboard.writeText(input.value);$('#copy').textContent='복사했어요'}
- catch {input.select();$('#copy').textContent='선택한 문구를 복사해주세요'}
+ catch {input.select();$('#copy').textContent='선택한 문구를 복사해 주세요'}
 }
 draft.oninput = () => {
   draft.dataset.edited = 'true'
+  $('#copy').disabled = !draft.value.trim()
   $('#copy').textContent = '문의 문구 복사'
 }
 function menu(open){
@@ -78,7 +83,14 @@ function menu(open){
 document.addEventListener('click',e=>menu(e.target===$('#menu')&&!$('#nav').classList.contains('open')))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 
-document.querySelectorAll('.inquiry, #apply').forEach(button=>button.onclick=()=>$('dialog').showModal())
+document.querySelectorAll('.inquiry, #apply').forEach(button => {
+  button.onclick = () => {
+    const dialog = $('dialog')
+    $('#copy').textContent = '문의 문구 복사'
+    dialog.showModal()
+    dialog.scrollTop = 0
+  }
+})
 
 function openClubSection() {
  const target = { '#archive':'library', '#peer-test':'peer-test', '#notes':'notes' }[location.hash]
