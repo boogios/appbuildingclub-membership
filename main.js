@@ -4,9 +4,11 @@ const tracks = [
  ['출시한 앱을 더 키우고 싶어요','다운로드부터 첫 사용, 결제까지 어디에서 사용자가 망설이는지 살펴봐요. 화면 하나를 바꾸고 반응을 비교해요.','개선 전후 화면과 실험 기록','modi-business-03','바꾸고 싶은 화면과 현재 수치 기록하기','동료가 화면에서 망설인 이유 듣기','화면 하나를 바꾸고 반응 살펴보기','전후 화면 시연과 다음 실험 공유']
 ]
 const buttons = [...document.querySelectorAll('.switch button')]
+const choices = [...document.querySelectorAll('.choice button')]
 const dates = ['1. 6 (수)','1. 13 (수)','1. 20 (수)','1. 30 (토)']
 function show(n){
  const t=tracks[n]
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
  $('.track h3').textContent=t[0]
  $('.track p').textContent=t[1]
@@ -17,6 +19,13 @@ function show(n){
  $('#copy').textContent='문의 문구 복사'
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i))
+choices.forEach((b,i)=>b.onclick=()=>{
+ const field=$('textarea')
+ const draft=field.value
+ const old=buttons.find(button=>button.getAttribute('aria-pressed')==='true').textContent
+ show(i)
+ field.value=draft.replace(old,b.textContent)
+})
 show(0)
 $('#apply').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
@@ -55,3 +64,17 @@ const observer = new IntersectionObserver(entries=>{
   $('.dock').hidden=visible.size>0
 })
 document.querySelectorAll('.sky,#price,.closing').forEach(section=>observer.observe(section))
+
+const pages = [
+ ['slide-08','습관 관리와 가계부 앱에서 첫 기능을 고르는 실습 예시','12.05 · 앱빌딩클럽 1기 실습 자료'],
+ ['slide-18','할 일을 추가하고 앱을 다시 열 때까지 확인하는 테스트표','12.05 · 앱빌딩클럽 1기 실습 자료'],
+ ['goal','출시, 수익, 유료 전환 중 한 가지 목표 적기','12.12 · 1인 앱 개발자 모임 발표 자료']
+]
+const tabs = [...document.querySelectorAll('.albumtabs button')]
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+  const [name,alt,date] = pages[i]
+  tabs.forEach((item,j)=>item.setAttribute('aria-pressed',i===j))
+  $('#slide').alt=alt
+  $('#slide').src=$('#original').href=$('#enlarge').href='assets/'+name+'.png'
+  $('figcaption span').textContent=date
+})
