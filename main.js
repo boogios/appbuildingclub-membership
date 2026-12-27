@@ -4,9 +4,9 @@ const tracks = [
     key: 'release',
     weekTitle:['저장 버튼 하나도','같이 고민해요'],
     activities:[
-      ['월요일엔 질문 하나','“점심값을 적어볼래요?”','테스트 링크를 같이 올려요.'],
-      ['수요일엔 앱 바꿔 쓰기','어디를 먼저 눌렀는지 보고','왜 그랬는지 물어봐요.'],
-      ['일요일엔 바뀐 화면','고친 화면을 올리고','한 번 더 써달라고 해요.']
+      ['2주 차엔 앱 바꿔 쓰기','“점심값을 적어볼래요?”','설명 없이 쓰는 모습을 지켜봐요.'],
+      ['3주 차엔 온라인 Q&A','막힌 화면을 보여주면','출시와 ASO를 같이 체크해요.'],
+      ['4주 차엔 재테스트','고친 화면을 다시 써보고','다음 달 목표를 정해요.']
     ],
     practice:['peer-test','가계부로 먼저 해보기 →'],
     title: '처음 쓰는 모습을 지켜봐요',
@@ -15,15 +15,14 @@ const tracks = [
     goal: '테스트 버전 또는 심사 제출 자료',
     art: 'modi-dev-04',
     example: '예시  “가계부에 지출을 적는 화면까지 만들었어요.”',
-    weeks: ['앱에서 꼭 필요한 기능 하나 정하기', '동료가 처음 쓰는 모습 지켜보기', '오류를 고치고 배포 준비하기', '작동하는 앱과 출시 계획 공유하기'],
   },
   {
     key: 'growth',
     weekTitle:['다시 열어본 이유를','같이 찾아봐요'],
     activities:[
-      ['월요일엔 질문 하나','“그 뒤에 또 열어봤어요?”','사용자에게 물어봐요.'],
-      ['수요일엔 답 나누기','어떤 때 앱을 켰는지','동료와 같이 살펴봐요.'],
-      ['일요일엔 다음 실험','일주일 동안 해볼 일을','하나만 골라서 올려요.']
+      ['2주 차엔 앱 바꿔 쓰기','“그 뒤에 또 열어봤어요?”','다시 연 날 뭘 했는지 들어봐요.'],
+      ['3주 차엔 온라인 Q&A','막힌 화면을 보여주면','다음 실험을 같이 골라요.'],
+      ['4주 차엔 재테스트','바뀐 화면을 다시 써보고','다음 달 목표를 정해요.']
     ],
     practice:['return-visit','출시 후 대화 기록지 써보기 →'],
     title: '앱을 다시 연 날, 뭘 하셨나요?',
@@ -32,12 +31,10 @@ const tracks = [
     goal: '개선 전후 화면과 다음 실험 계획',
     art: 'modi-business-03',
     example: '예시  “일기 앱을 출시했는데 첫 화면을 바꾸고 싶어요.”',
-    weeks: ['첫 사용자와 현재 사용 기록 살펴보기', '앱을 다시 쓴 이유와 안 쓴 이유 듣기', '한 곳을 바꾸고 반응 살펴보기', '바뀐 모습과 다음 계획 나누기'],
   },
 ]
 const buttons = [...document.querySelectorAll('.switch button')]
 const choices = [...document.querySelectorAll('.choice button')]
-const dates = ['1. 6 (수)', '1. 13 (수)', '1. 20 (수)', '1. 30 (토)']
 const draft = $('dialog textarea')
 const params = new URLSearchParams(location.search)
 
@@ -59,9 +56,6 @@ function show(n, remember = true) {
   $('#prep').textContent = track.prepare
   $('#goal').textContent = track.goal
   $('.track img').src = 'assets/' + track.art + '.png'
-  $('#rows').innerHTML = dates.map((date, i) =>
-    `<div><em>${i+1}주 차</em><strong>${track.weeks[i]}</strong><span>${date}　${i === 3 ? '14:00–16:00' : '21:00–22:30'}</span></div>`
-  ).join('')
   const [first, second] = track.weekTitle
   $('#together h2').replaceChildren(first, document.createElement('br'), second)
   document.querySelectorAll('.trio article').forEach((article,i) => {
