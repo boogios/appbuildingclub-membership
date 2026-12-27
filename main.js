@@ -2,30 +2,28 @@ const $ = s => document.querySelector(s)
 const tracks = [
   {
     key: 'release',
-    weekTitle:['서로의 앱을','함께 더 좋게 만들어요.'],
     activities:[
-      ['앱을 직접 써보고 피드백','“핵심 기능을 한번 써볼래요?”','설명 없이 쓰는 모습을 지켜봐요.'],
-      ['막힌 문제와 배운 것 공유','막힌 화면을 보여주면','개발·심사·ASO 경험을 나눠요.'],
-      ['다시 만나 개선 확인','고친 화면을 다시 써보고','다음에 할 일을 함께 고민해요.']
+      ['앱 테스트 및 피드백','서로 만든 앱을 직접 써보고','불편한 부분이나 개선 의견을 나눠요'],
+      ['개발 질문','개발하다 막힌 부분을 보여주고','서로 해결했던 방법을 공유해요'],
+      ['개발 근황 공유','최근 어떤 기능을 만들었는지','다음에 해보려는 것도 이야기해요']
     ],
-    title: '첫 출시를 준비하는 중이라면',
-    description: '직접 만든 화면을 동료가 사용해 보는 모습을 관찰하고, 출시 전에 손볼 곳을 찾아요. 막힌 개발 문제도 함께 이야기해요.',
-    prepare: '직접 눌러볼 수 있는 화면 하나',
-    goal: '사용성 피드백 · 개선 우선순위 · 출시 경험 공유',
+    title: '앱을 만들고 있다면',
+    description: '만들고 있는 앱을 서로 써보고 UI나 사용성을 피드백해요. 개발하다 막힌 부분이나 스토어 출시 과정도 같이 이야기해요',
+    prepare: '직접 만든 앱이나 테스트 화면',
+    goal: 'UI, 앱 사용성, 개발, 출시',
     art: 'modi-dev-04',
   },
   {
     key: 'growth',
-    weekTitle:['쓰이는 앱을 만드는 고민도','함께 나눠요.'],
     activities:[
-      ['실제 사용 경험과 데이터 공유','“그 뒤에 또 열어봤어요?”','어디서 막혔는지, 다시 쓰는 이유를 들어봐요.'],
-      ['성장·수익화 아이디어 나눔','설치·전환·재방문 고민을 공유하고','해볼 실험을 함께 생각해요.'],
-      ['시도와 배운 점 돌아보기','바뀐 화면과 결과를 다시 보고','다음 실험을 함께 고민해요.']
+      ['출시한 앱 피드백','앱을 직접 써보고','불편한 부분과 개선 의견을 나눠요'],
+      ['수익화와 마케팅','설치, 결제 전환, 재방문 같은 고민을','각자 어떤 방식으로 해결했는지 이야기해요'],
+      ['앱 운영 경험 공유','최근 업데이트한 기능이나 결과를 보고','다음에 해보고 싶은 일을 이야기해요']
     ],
-    title: '출시 이후 더 성장시키고 싶다면',
-    description: '사용자 피드백과 확보·전환·재방문·수익화 고민을 나눠요. 다음에 시험해 볼 개선 아이디어를 서로 제안해요.',
-    prepare: '바꾸고 싶은 화면과 사용 기록',
-    goal: '개선 의견 · 운영 인사이트 · 다음 실험 아이디어',
+    title: '앱을 이미 출시했다면',
+    description: '앱을 출시하고 나면 마케팅이나 수익화도 고민되잖아요. 각자 앱을 운영하면서 해본 것과 개선하고 싶은 부분을 이야기해요',
+    prepare: '출시한 앱이나 개선하고 싶은 화면',
+    goal: '앱 운영, ASO, 마케팅, 수익화',
     art: 'modi-business-03',
   },
 ]
@@ -44,8 +42,6 @@ function show(n, remember = true) {
   $('#prep').textContent = track.prepare
   $('#goal').textContent = track.goal
   $('.track img').src = 'assets/' + track.art + '.png'
-  const [first,second] = track.weekTitle
-  $('#together h2').replaceChildren(first, document.createElement('br'), second)
   document.querySelectorAll('.trio article').forEach((article,i)=>{
     const [title,line1,line2]=track.activities[i]
     article.querySelector('h3').textContent=title
@@ -80,7 +76,7 @@ form.addEventListener('submit',async e=>{
  if(sending||!form.reportValidity())return
  const email=$('#waitlist-email').value.trim()
  const consent=form.elements.consent.checked
- if(!email||!consent){status.textContent='이메일과 동의를 확인해 주세요.';return}
+ if(!email||!consent){status.textContent='이메일과 동의를 확인해 주세요';return}
  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000)
  sending=true;submit.disabled=true;submit.textContent='신청 중…';status.textContent=''
  try{
@@ -88,16 +84,49 @@ form.addEventListener('submit',async e=>{
   const response=await result.json()
   if(result.ok&&response.ok===true&&response.code==='accepted'){
    form.hidden=true;success.hidden=false;$('#waitlist-done').focus()
-  }else if(result.status===429)status.textContent='신청 요청이 많아요. 잠시 뒤 다시 시도해 주세요.'
-  else if(result.status===400)status.textContent='이메일 주소와 동의 항목을 다시 확인해 주세요.'
-  else status.textContent='지금 연결이 원활하지 않아요. 잠시 뒤 다시 시도해 주세요.'
- }catch{status.textContent='연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'}
+  }else if(result.status===429)status.textContent='잠시 후 다시 신청해 주세요'
+  else if(result.status===400)status.textContent='이메일 주소와 동의 항목을 확인해 주세요'
+  else status.textContent='연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요'
+ }catch{status.textContent='연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요'}
  finally{clearTimeout(timeout);sending=false;submit.disabled=false;submit.textContent='오픈 알림 신청하기'}
 })
-const aliases={'#community-intro':'#start','#weekly':'#news','#practice':'#program','#peer-test':'#library','#notes':'#library','#return-visit':'#program','#archive':'#library','#club-host':'#host','#apps':'#host','#join':'#price','#schedule':'#weeks','#demo':'#together'}
+const aliases={'#community-intro':'#start','#weekly':'#weeks','#news':'#library','#mentoring':'#host','#practice':'#program','#peer-test':'#library','#notes':'#library','#return-visit':'#program','#archive':'#library','#club-host':'#host','#apps':'#host','#join':'#price','#schedule':'#weeks','#demo':'#together'}
 function restoreSection(){
  const destination=aliases[location.hash]
  if(destination)location.replace(destination)
 }
 window.addEventListener('hashchange',restoreSection)
 restoreSection()
+
+
+// Native details semantics remain available if animation is disabled or unsupported.
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
+document.querySelectorAll('#faq details').forEach(detail=>{
+ const summary=detail.querySelector('summary')
+ let animation=null, opening=detail.open
+ summary.addEventListener('click',event=>{
+  if(reduceMotion.matches || typeof detail.animate!=='function')return
+  event.preventDefault()
+  const current=detail.getBoundingClientRect().height
+  opening=animation?!opening:!detail.open
+  if(animation){animation.cancel();animation=null}
+  detail.style.height=current+'px'
+  detail.style.overflow='hidden'
+  if(opening)detail.open=true
+  detail.style.height='auto'
+  const expanded=detail.getBoundingClientRect().height
+  const collapsed=summary.getBoundingClientRect().height+parseFloat(getComputedStyle(detail).paddingTop)+parseFloat(getComputedStyle(detail).paddingBottom)+parseFloat(getComputedStyle(detail).borderTopWidth)+parseFloat(getComputedStyle(detail).borderBottomWidth)
+  detail.style.height=current+'px'
+  const target=opening?expanded:collapsed
+  const next=detail.animate([{height:current+'px'},{height:target+'px'}],{duration:260,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'})
+  animation=next
+  next.onfinish=()=>{
+   if(animation!==next)return
+   detail.open=opening
+   detail.style.height=''
+   detail.style.overflow=''
+   animation=null
+   next.cancel()
+  }
+ })
+})
