@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#edf7ff">
-<title>앱빌딩클럽 멤버십 | 매달 같이 앱을 바꿔 써요</title>
-<meta name="description" content="내 앱을 직접 써볼 동료와 매달 만나요. 2·4주 차 토요일 오프라인 2회, 3주 차 수요일 온라인 Q&amp;A 1회, 디스코드 소통. 월간 멤버십 참가비와 1:1 멘토링 안내를 확인하세요.">
+<title>앱빌딩클럽 | 혼자 만들고, 함께 성장해요</title>
+<meta name="description" content="혼자 앱을 만들다 지치지 않도록, 동료와 피드백을 나누고 꾸준히 개발하는 앱 개발자 커뮤니티. 오프라인 월 2회, 온라인 Q&amp;A 월 1회, 디스코드 소통.">
 <link rel="icon" href="assets/modi.png">
-<link rel="stylesheet" href="style.css?v=club8">
+<link rel="stylesheet" href="style.css?v=community9">
+<meta property="og:title" content="앱빌딩클럽 | 혼자 만들고, 함께 성장해요">
+<meta property="og:description" content="혼자 개발하다 지치지 않도록. 앱을 만들고, 피드백을 나누고, 함께 꾸준히 성장하는 개발자 커뮤니티.">
 </head>
-<body id="top">
+<body id="top" class="membership">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3"/></symbol>
@@ -18,15 +20,15 @@
 <symbol id="chat" viewBox="0 0 24 24"><path d="M6 18 3 21v-9a9 9 0 1 1 3 6Z"/><path d="M8 10h8m-8 4h5"/></symbol>
 </svg>
 <header><div class="wrap bar"><a class="brand" href="index.html"><span><img src="assets/modi.png" alt=""></span>앱빌딩클럽</a>
-<nav id="nav" aria-label="멤버십"><a href="#program">활동 선택</a><a href="#weeks">월간 일정</a><a href="#together">소그룹</a><a href="#mentoring">멘토링 후기</a><a href="#price">참여 안내</a><a href="#faq">FAQ</a></nav>
+<nav id="nav" aria-label="클럽 참여 안내"><a href="#start">클럽 소개</a><a href="#weeks">정기 모임</a><a href="#program">함께하는 활동</a><a href="#mentoring">운영자</a><a href="#price">참여 안내</a><a href="#faq">FAQ</a></nav>
 <a class="btn small" href="index.html">클럽 홈</a><button id="menu" aria-label="메뉴" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main>
 <section class="sky"><div class="wrap hero">
-<div class="copy"><div class="tag">2027년 1월 모집 예정 · 얼리버드 49,000원</div>
-<h1>앱빌딩클럽<br><em>멤버십</em></h1>
-<p>2주에 한 번, 동료와 앱을 바꿔 써요.<br>한 달 뒤엔 뭐가 달라졌는지 같이 봐요.</p>
-<a class="btn" href="#start">한 달 활동 보기 ↓</a>
-<button class="more inquiry">사전 문의</button></div>
+<div class="copy"><div class="tag">앱빌딩클럽 · 앱 개발자 커뮤니티</div>
+<h1>혼자 만들고,<br><em>함께 성장해요.</em></h1>
+<p>혼자 개발하다 지치지 않도록.<br>서로의 앱을 쓰고, 생각을 나누며<br class="hero-break"> 꾸준히 개발하는 사람들의 모임이에요.</p>
+<button class="btn inquiry">클럽 참여 문의 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<a class="more" href="#weeks">정기 모임 보기 ↓</a></div>
 <div class="art" aria-hidden="true">
 <svg class="orbit" viewBox="0 0 540 480"><ellipse cx="267" cy="255" rx="269" ry="117" transform="rotate(-24 267 255)" fill="none" stroke="#8fbdfe" stroke-width="2" stroke-dasharray="6 7"/></svg>
 <div class="ground"></div><img class="heroimg" src="assets/modi-dev-01.png" alt="">
@@ -36,55 +38,58 @@
 <b class="spark s1"></b><b class="spark s2"></b><b class="spark s3"></b><b class="dot d1"></b><b class="dot d2"></b>
 </div></div></section>
 <div id="start" class="wrap fit">
-<strong>직접 고칠 수 있는 앱 화면이나 테스트 버전 하나면 돼요.</strong>
-<a href="index.html#practice">아이디어만 있다면 무료 실습부터 →</a>
+<strong>처음 만드는 앱부터 이미 출시한 앱까지, 각자의 속도로 함께해요.</strong>
+<a href="index.html#practice">아이디어 단계라면 무료 자료부터 →</a>
 </div>
 <div class="wrap facts">
-<div><svg><use href="#calendar"/></svg><span>월간 멤버십 · <span class="keep">정가 59,000원</span><strong>1월 얼리버드 49,000원</strong></span></div>
-<div><svg><use href="#people"/></svg><span>모집 인원<strong>12~16명</strong></span></div>
-<div><svg><use href="#screen"/></svg><span>정기 모임<strong><span class="keep">오프라인 월 2회</span> <span class="keep">온라인 Q&amp;A 1회</span></strong></span></div>
-<div><svg><use href="#chat"/></svg><span>소그룹<strong>3~4명씩 활동</strong></span></div>
+<div><svg><use href="#calendar"/></svg><span>정기 오프라인<strong>월 2회 · 공덕역 인근</strong></span></div>
+<div><svg><use href="#screen"/></svg><span>온라인 Q&amp;A<strong>월 1회 · 실시간</strong></span></div>
+<div><svg><use href="#people"/></svg><span>소그룹 피드백<strong>3~4명씩 활동</strong></span></div>
+<div><svg><use href="#chat"/></svg><span>모임 사이에도<strong>디스코드에서 소통</strong></span></div>
 </div>
-<section id="program" class="wrap block"><em>두 가지 활동</em><h2>내 앱에 맞는 한 달</h2>
-<p>활동을 고르면 이번 달에 뭘 하는지 볼 수 있어요.</p>
+<section class="wrap club-purpose" aria-labelledby="purpose-title">
+<div class="purpose-copy"><em>우리가 모이는 이유</em><h2 id="purpose-title">앱을 계속 만들 수 있는<br>동료가 필요하니까요.</h2><p>혼자서는 고민을 털어놓을 사람도, 만든 앱을 써볼 사람도 찾기 어려워요. 앱빌딩클럽은 완성이나 수료를 재촉하기보다, 서로의 시도와 시행착오를 나누고 다시 만들 힘을 얻는 곳이에요.</p></div>
+<div class="purpose-values"><article><strong>01</strong><div><h3>함께 만들기</h3><p>각자의 프로젝트와 진행 상황을 나눠요.</p></div></article><article><strong>02</strong><div><h3>서로 피드백</h3><p>직접 사용한 경험을 나누고 개선할 점을 찾아요.</p></div></article><article><strong>03</strong><div><h3>꾸준히 이어가기</h3><p>개발 고민과 배운 것을 공유하며 동기를 이어가요.</p></div></article></div></section>
+<section class="wrap early-host" aria-label="운영자 소개"><div class="early-host-copy"><img src="assets/profile.jpg" width="56" height="56" alt="부기"><div><strong>30개 이상의 앱을 직접 출시한 1인 개발자 부기</strong><p>실제 개발·출시 경험을 동료와 나눠요.</p></div></div><div class="early-apps" aria-label="부기가 만든 앱 예시"><img src="assets/apps/dayblocks.jpg" width="40" height="40" alt="DayBlocks"><img src="assets/apps/sumora.jpg" width="40" height="40" alt="Sumora"><img src="assets/apps/nowlog.jpg" width="40" height="40" alt="Nowlog"><a href="#mentoring">운영자 소개 →</a></div></section>
+<section class="light" id="weeks"><div class="wrap block"><em>매달 같은 스케줄</em><h2>정기적으로 만나, 계속 개발해요.</h2><p>기수제나 수료 과정이 아니에요. 매달 고정된 일정에 만나 서로의 프로젝트를 이어가요.</p>
+<div id="rows" class="regular-schedule">
+<div><em>오프라인 · 둘째 토요일</em><strong>서로의 앱 사용·피드백, 개발 근황 공유</strong><span>10:00–12:00</span></div>
+<div><em>온라인 · 셋째 수요일</em><strong>실시간 Q&amp;A, 기술·기획·출시·운영 고민</strong><span>21:00–22:00</span></div>
+<div><em>오프라인 · 넷째 토요일</em><strong>개선한 앱 다시 보기, 경험·아이디어 공유</strong><span>10:00–12:00</span></div>
+</div>
+<p class="note gap-note">오프라인은 서울 공덕역 인근에서 열려요. 자세한 장소는 참여 안내에서 확정해요. 시간은 한국 시간 기준이에요.</p>
+<a class="change-plan" href="#together">모임에서 하는 활동 보기 ↓</a></div></section>
+<section id="program" class="wrap block"><em>각자의 개발 단계</em><h2>지금의 고민을 함께 나눠요.</h2>
+<p>처음 만드는 분과 출시한 분 모두 같은 커뮤니티에서 활동해요. 관심 있는 주제를 살펴보세요.</p>
 <div class="switch" role="group" aria-label="참여할 활동"><button aria-pressed="true">출시 준비</button><button aria-pressed="false">운영·성장</button></div>
 <div class="track" aria-live="polite" aria-atomic="true">
 <div>
-<h3>처음 쓰는 모습을 지켜봐요</h3>
-<p>동료에게 부탁할 일을 하나만 정해요. 설명 없이 해보는 모습을 보고, 출시 전에 손볼 곳을 찾아요.</p>
+<h3>첫 출시를 준비하는 중이라면</h3>
+<p>직접 만든 화면을 동료가 사용해 보는 모습을 관찰하고, 출시 전에 손볼 곳을 찾아요. 막힌 개발 문제도 함께 이야기해요.</p>
 <dl>
-<div><dt>첫날 준비물</dt><dd id="prep">직접 눌러볼 수 있는 화면 하나</dd></div>
-<div><dt>한 달 뒤 목표</dt><dd id="goal">테스트 버전 또는 심사 제출 자료</dd></div>
+<div><dt>함께 볼 것</dt><dd id="prep">직접 눌러볼 수 있는 화면 하나</dd></div>
+<div><dt>얻을 수 있는 것</dt><dd id="goal">사용성 피드백 · 개선 우선순위 · 출시 경험 공유</dd></div>
 </dl>
-<a class="plan-link" href="#weeks">1월 일정 보기 ↓</a>
+<a class="plan-link" href="#weeks">정기 모임 보기 ↓</a>
 </div>
 <img src="assets/modi-dev-04.png" alt="">
 </div>
 </section>
-<section class="light" id="weeks"><div class="wrap block"><em>월간 일정</em><h2><span id="plan-name">출시 준비</span> · 1월 일정</h2><p>2027년 1월 · 한국 시간 기준</p>
-<div id="rows">
-<div><em>2주 차 · 오프라인</em><strong>킥오프 · 서로의 앱 바꿔 쓰기 · 이달 목표 1개</strong><span>1. 9 (토) 10:00–12:00</span></div>
-<div><em>3주 차 · 온라인 Q&amp;A</em><strong>막힌 화면 실시간 Q&amp;A · 출시/ASO 체크</strong><span>1. 20 (수) 21:00–22:00</span></div>
-<div><em>4주 차 · 오프라인</em><strong>고친 화면 재테스트 · 다음 달 목표 공유</strong><span>1. 23 (토) 10:00–12:00</span></div>
-</div>
-<noscript><p>1월 9일(토)과 1월 23일(토) 오전 10시에 공덕역 인근에서 오프라인으로, 1월 20일(수) 저녁 9시에 온라인 Q&amp;A로 만나요.</p></noscript>
-<p class="note gap-note"><span class="keep">매달 2·4주 차 토요일 10:00–12:00엔</span> 공덕역 인근에서 오프라인으로, <span class="keep">3주 차 수요일 21:00–22:00엔</span> 온라인 Q&amp;A로 만나요.</p>
-<a class="change-plan" href="#program">다른 활동도 보기 ↑</a><p class="note">오프라인은 서울 공덕역 인근에서 열려요. 장소는 모집할 때 확정해요.<br>온라인 Q&amp;A는 실시간으로 막힌 화면을 같이 봐요.</p></div></section>
 <section id="together" class="wrap block">
-<em>한 달의 흐름 · 예시</em>
-<h2>저장 버튼 하나도<br>같이 고민해요</h2>
-<p>소그룹 대화는 디스코드에서 이어가요. 화요일과 금요일엔 부기가 질문에 답해요.</p>
+<em>함께하는 활동</em>
+<h2>서로의 앱을<br>함께 더 좋게 만들어요.</h2>
+<p>오프라인에서 만난 동료와 디스코드에서도 계속 소통해요. 화요일과 금요일엔 부기가 질문에 답해요.</p>
 <div class="trio">
-<article><img loading="lazy" src="assets/modi-emotion-08.png" alt=""><h3>2주 차엔 앱 바꿔 쓰기</h3><p><span>“점심값을 적어볼래요?”</span> <span>설명 없이 쓰는 모습을 지켜봐요.</span></p></article>
-<article><img loading="lazy" src="assets/modi-dev-07.png" alt=""><h3>3주 차엔 온라인 Q&amp;A</h3><p><span>막힌 화면을 보여주면</span> <span>출시와 ASO를 같이 체크해요.</span></p></article>
-<article><img loading="lazy" src="assets/modi-social-01.png" alt=""><h3>4주 차엔 재테스트</h3><p><span>고친 화면을 다시 써보고</span> <span>다음 달 목표를 정해요.</span></p></article>
+<article><img loading="lazy" src="assets/modi-emotion-08.png" alt=""><h3>앱을 직접 써보고 피드백</h3><p><span>“점심값을 적어볼래요?”</span> <span>설명 없이 쓰는 모습을 지켜봐요.</span></p></article>
+<article><img loading="lazy" src="assets/modi-dev-07.png" alt=""><h3>막힌 문제와 배운 것 공유</h3><p><span>막힌 화면을 보여주면</span> <span>출시와 ASO를 같이 체크해요.</span></p></article>
+<article><img loading="lazy" src="assets/modi-social-01.png" alt=""><h3>다시 만나 개선 확인</h3><p><span>고친 화면을 다시 써보고</span> <span>다음에 할 일을 함께 고민해요.</span></p></article>
 </div>
 <a id="practice-path" href="index.html#peer-test">가계부로 먼저 해보기 →</a>
 </section>
 <section class="wrap block seasons" id="demo" aria-labelledby="demo-title">
-<em>4주 차 재테스트 · 예시</em>
+<em>실제 앱으로 보는 피드백 예시</em>
 <h2 id="demo-title">저장 버튼이 옮겨간 자리</h2>
-<p>고치기 전과 후를 나란히 보여주고, 동료에게 궁금한 점을 하나 물어봐요.</p>
+<p>수정 전과 후를 직접 비교하면서 쓰는 사람의 관점에서 생각해 봐요.</p>
 <div class="demo-compare">
 <div class="demo-intro">
 <strong>재테스트 예시 · 부기가 만든 가계부 Sumora</strong>
@@ -112,7 +117,7 @@
 <div id="mentoring" class="mentor-intro">
 <div><em>모임을 여는 1인 앱 개발자 부기</em>
 <h2 id="mentor-heading">같이 쓰고, 같이 고쳐요</h2>
-<p>매달 오프라인 모임에서 동료들과 앱을 바꿔 쓰고, 부기가 막힌 화면을 같이 봐요. 혼자 깊게 봐야 할 화면이 있다면 1:1 멘토링을 따로 신청할 수 있어요.</p></div>
+<p>저도 혼자 앱을 만드는 개발자예요. 앱을 만드는 과정에서 느낀 고민과 직접 출시하며 배운 것을 함께 나누고 싶어요. 더 깊이 살펴보고 싶은 문제는 온라인 1:1 멘토링을 별도로 신청할 수 있어요.</p></div>
 <a href="https://boogios-studio.vercel.app/" target="_blank" rel="noopener">부기 소개와 만든 앱 ↗</a>
 </div>
 <div class="mentor-reviews">
@@ -125,35 +130,36 @@
 </div>
 </div>
 </section>
-<section id="price" class="light"><div class="wrap block"><em>2027년 1월 · 모집 예정</em><h2>참가비와 1:1 멘토링</h2>
-<div class="price"><div><h3>앱빌딩클럽 월간 멤버십</h3><div class="amount">49,000원 <small>/ 월</small></div>
-<p class="was">정가 <s>59,000원 / 월</s> · 1월 모집 신청자 얼리버드 가격</p>
-한 달씩 신청해요. 자동 결제는 없어요.</div>
-<ul><li>오프라인 2회 · 2·4주 차 토요일 10:00–12:00 (공덕역 인근)</li><li>온라인 Q&amp;A 1회 · 3주 차 수요일 21:00–22:00</li><li>화·금요일에 디스코드로 부기 답변 받기</li><li>3~4명이 서로의 앱 바꿔 쓰기</li></ul>
-<button class="btn" id="apply">1월 모임 문의하기 <svg><use href="#arrow"/></svg></button>
-<small>12~16명 모집 예정 · 사전 문의만 받아요. 12명보다 적으면 모임을 열지 않고 전액 돌려드려요.</small></div>
-<div class="price mentoring-card"><div><h3>1:1 앱 개발 멘토링</h3><div class="amount">99,000원 <small>/ 50분</small></div>
-<p class="was">비멤버 가격 · 멤버십 회원은 50% 할인 <strong>49,500원</strong></p>
-멤버십과 별도로 신청하는 상품이에요. 멤버십을 유지하는 동안 월 1회 한정이에요.</div>
-<ul><li>비멤버 99,000원 / 50분</li><li>멤버십 회원 49,500원 / 50분 (50% 할인)</li><li>사전 질문지 → 50분 집중 진단 → 핵심 액션 메모 1장</li><li>개인 앱 기획·수익화·심사·ASO 집중 진단</li></ul>
+<section id="price" class="light"><div class="wrap block"><em>앱빌딩클럽 참여 안내</em><h2>함께 개발하는 동료가 되어주세요.</h2><p>정기 모임에 참여하며 원하는 만큼 함께해요. 수료일이나 정해진 활동 기간은 없어요.</p>
+<div class="price"><div><h3>앱빌딩클럽 멤버십</h3><div class="amount">49,000원 <small>/ 월</small></div>
+<p class="was">정가 <s>59,000원 / 월</s> · 2027년 1월 첫 모집 얼리버드</p>
+참가비는 월 단위로 납부하며 자동 결제는 없어요. 원하는 만큼 함께할 수 있어요.</div>
+<ul><li>오프라인 월 2회 · 둘째·넷째 토요일 10:00–12:00 (공덕역 인근)</li><li>온라인 Q&amp;A 월 1회 · 셋째 수요일 21:00–22:00</li><li>화·금요일에 디스코드로 부기 답변 받기</li><li>3~4명 소그룹 앱 테스트·피드백</li></ul>
+<button class="btn" id="apply">클럽 참여 문의하기 <svg><use href="#arrow"/></svg></button>
+<small>첫 모집 12~16명 예정 · 지금은 사전 문의만 받아요. 첫 모임 결제 인원이 12명 미만이라 열리지 않으면 전액 돌려드려요.</small></div>
+<div class="price mentoring-card"><div><h3>온라인 1:1 앱 개발 멘토링</h3><div class="amount">50,000원 <small>/ 60분</small></div>
+<p class="was">비회원 가격 · 멤버십 회원은 <strong>30,000원</strong> (40% 할인)</p>
+별도로 예약하는 실시간 온라인 멘토링이에요. 회원 할인은 월 1회, 예약 가능한 시간에 신청할 수 있어요.</div>
+<ul><li>비회원 50,000원 / 60분</li><li>회원 30,000원 / 60분 (40% 할인)</li><li>사전 질문지 → 60분 온라인 상담 → 핵심 액션 메모 1장</li><li>앱 기획·개발·출시·수익화·ASO 고민 함께 해결</li></ul>
 <small>1:1 멘토링 문의도 <a href="https://ig.me/m/by.sangwoo" target="_blank" rel="noopener">@by.sangwoo DM</a>으로 받아요.</small></div></div></section>
 <section id="faq" class="wrap block"><em>FAQ</em><h2>자주 묻는 질문</h2>
-<details><summary>아이디어만 있어도 되나요?</summary>지금은 <a href="index.html#library">무료 자료실</a>에서 첫 기능부터 골라보세요. <a href="index.html#peer-test">동료와 앱을 써보는 연습</a>도 할 수 있어요. 멤버십은 직접 고칠 수 있는 화면이나 테스트 버전이 생기면 함께해요.</details>
+<details><summary>아이디어만 있어도 되나요?</summary>지금은 <a href="index.html#library">무료 자료실</a>에서 첫 기능부터 골라보세요. <a href="index.html#peer-test">동료와 앱을 써보는 연습</a>도 할 수 있어요. 직접 앱을 만들고 있는 분이라면 출시 전후에 관계없이 함께할 수 있어요. 아직 화면이 없다면 무료 자료로 먼저 시작해 보세요.</details>
 <details><summary>앱을 출시한 적이 없어도 괜찮나요?</summary>네, 처음 출시하는 분도 함께할 수 있어요. iOS와 Android 모두 괜찮아요. 다만 직접 기능을 고칠 수 있어야 해요. 개발 도구 설치부터 배우는 수업은 포함되지 않아요.</details>
-<details><summary>온라인으로만 참여할 수 있나요?</summary>온라인 Q&amp;A(3주 차 수요일 21:00–22:00)는 어디서든 화면을 공유하고 참여할 수 있어요. 오프라인 모임(2·4주 차 토요일 10:00–12:00)은 서울 공덕역 인근에서 열려요. 오프라인 참석이 어렵다면 신청 전에 편하게 문의해 주세요.</details>
-<details><summary>매달 자동으로 결제되나요?</summary>아니요. 한 달씩 신청하고, 자동 결제는 없어요. 다음 달에도 함께하고 싶을 때 다시 신청해 주세요.</details>
-<details><summary>1:1 멘토링은 따로 신청하나요?</summary>네, 1:1 멘토링은 멤버십과 별도로 신청하는 상품이에요. 비멤버는 99,000원, 멤버십 회원은 50% 할인된 49,500원(50분)이고, 멤버십을 유지하는 동안 월 1회까지 신청할 수 있어요. 사전 질문지를 쓰고 50분 집중 진단을 받은 뒤, 핵심 액션 메모 1장을 받아요.</details>
+<details><summary>온라인으로만 참여할 수 있나요?</summary>온라인 Q&amp;A(셋째 수요일 21:00–22:00)는 어디서든 화면을 공유하고 참여할 수 있어요. 오프라인 모임(둘째·넷째 토요일 10:00–12:00)은 서울 공덕역 인근에서 열려요. 오프라인 참석이 어렵다면 신청 전에 편하게 문의해 주세요.</details>
+<details><summary>참여 기간이 정해져 있나요?</summary>아니요. 정해진 기간 동안 앱을 완성하는 과정이 아니라, 꾸준히 만나는 커뮤니티예요. 참가비는 월 단위로 납부하며 자동 결제 없이 계속 참여하고 싶을 때 신청해 주세요.</details>
+<details><summary>1:1 멘토링은 따로 신청하나요?</summary>네, 1:1 멘토링은 멤버십과 별도로 신청하는 상품이에요. 온라인 60분 기준 비회원 50,000원, 회원 30,000원(40% 할인)이에요. 회원 할인은 월 1회, 예약 가능한 시간에 적용돼요. 사전 질문지를 쓰고 상담을 받은 뒤 핵심 액션 메모 1장을 받아요.</details>
 <details><summary>1기 멤버도 다시 결제해야 하나요?</summary>1기에서 안내받은 대로 커뮤니티와 자료를 계속 이용하실 수 있어요. 매달 이어지는 멤버십 모임(오프라인 2회·온라인 Q&amp;A 1회)에 참여하고 싶을 때만 신청해 주세요.</details>
 <details><summary>참가비 외에 비용이 더 드나요?</summary>앱 개발에 쓰는 AI 도구와 스토어 개발자 등록 비용은 개인 부담이에요. 심사 승인 시점이나 수익을 보장하지 않아요.</details>
-<details><summary>신청과 환불은 어떻게 진행되나요?</summary>지금은 사전 문의만 받고 있어요. 결제 전에 일정과 장소, 취소·환불 기준을 안내해요. 결제한 분이 12명보다 적어서 모임이 열리지 않으면 전액 돌려드려요.</details>
+<details><summary>신청과 환불은 어떻게 진행되나요?</summary>지금은 사전 문의만 받고 있어요. 결제 전에 일정과 장소, 취소·환불 기준을 안내해요. 첫 모집에서 결제 인원이 12명 미만이라 모임이 열리지 않으면 전액 돌려드려요.</details>
 </section>
-<section class="closing"><div class="wrap"><h2>아직 고민 중이라면</h2><p>어디까지 만드셨는지 편하게 알려주세요.<br> 이번 모임이 잘 맞을지 같이 얘기해 봐요.</p><button class="btn inquiry">부기에게 물어보기</button></div></section>
+<section class="closing"><div class="wrap"><h2>혼자 만들지만, 혼자는 아니에요.</h2><p>어디까지 만들었든, 꾸준히 앱을 개발하고 싶다면<br> 앱빌딩클럽에서 함께해요.</p><button class="btn inquiry">클럽 참여 문의하기</button></div></section>
 </main>
+<div class="dock membership-dock"><div><strong>앱빌딩클럽</strong><small>첫 모집 얼리버드 월 49,000원</small></div><button class="btn inquiry">참여 문의 <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <footer><div class="wrap bar"><strong>앱빌딩클럽</strong><a href="#top">맨 위로 ↑</a></div></footer>
 <dialog aria-labelledby="title">
 <button id="close" aria-label="닫기">×</button>
-<h3 id="title">부기에게 물어보기</h3>
-<p>1월 모임 사전 문의 · 얼리버드 월 49,000원 (정가 59,000원)</p>
+<h3 id="title">앱빌딩클럽 참여 문의</h3>
+<p>첫 모집 사전 문의 · 얼리버드 월 49,000원 (정가 59,000원)</p>
 <div class="choice" role="group" aria-label="관심 있는 활동">
 <button aria-pressed="true">출시 준비</button><button aria-pressed="false">운영·성장</button>
 </div>
@@ -164,4 +170,4 @@
 <a class="btn" target="_blank" rel="noopener" href="https://ig.me/m/by.sangwoo">인스타그램 DM 열기 ↗</a>
 <small>복사한 내용을 DM에 붙여 넣고 직접 보내주세요. 문의만으로 신청되거나 결제되지는 않아요.<br>DM이 열리지 않으면 <a href="https://www.instagram.com/by.sangwoo/" target="_blank" rel="noopener">@by.sangwoo</a>로 연락 주세요.</small>
 </dialog>
-<script src="main.js?v=club8"></script></body></html>
+<script src="main.js?v=community9"></script></body></html>

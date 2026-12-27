@@ -433,3 +433,69 @@ dialog .choice button { min-height:44px; }
   #weeks #rows em { font-size:14px; }
   #weeks #rows span { font-size:13px; }
 }
+
+/* Community identity: sustainable development, not a fixed-length cohort. */
+.membership .hero{min-height:0;padding:50px 0 44px}
+.membership .hero h1{font-size:clamp(42px,5.3vw,72px)}
+.membership .hero .copy p{margin-bottom:24px;max-width:31em}
+.membership .hero .btn{gap:10px}
+.membership .hero .more{color:#174dc4;margin-left:16px;min-height:44px}
+.club-purpose{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,76px);align-items:center;padding:58px 0 38px}
+.purpose-copy h2{font-size:clamp(30px,3.4vw,44px);margin:8px 0 18px}
+.purpose-copy p{max-width:32em}
+.purpose-values{display:grid;gap:10px}
+.purpose-values article{display:flex;align-items:center;gap:16px;padding:17px 20px;border-radius:18px;background:#eff5fe}
+.purpose-values article>strong{font-size:15px;min-width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue)}
+.purpose-values h3{font-size:19px;margin-bottom:3px;letter-spacing:-.045em}
+.purpose-values p{font-size:15px;line-height:1.5}
+.early-host{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0 28px;border-bottom:1px solid #e1e9f3}
+.early-host-copy,.early-apps{display:flex;align-items:center;gap:12px}
+.early-host-copy>img{border-radius:50%;object-fit:cover;flex:none}
+.early-host-copy strong{display:block;font-size:17px;line-height:1.35}
+.early-host-copy p{font-size:14px;margin-top:4px}
+.early-apps img{border-radius:11px;object-fit:cover;flex:none}
+.early-apps a{font-size:15px;font-weight:700;color:#174dc4;white-space:nowrap}
+.membership #weeks .block{padding:65px 0}
+.regular-schedule div{display:grid!important;grid-template-columns:minmax(176px,auto) minmax(0,1fr) auto;gap:18px!important;align-items:center}
+.regular-schedule em{font-size:15px}
+.regular-schedule span{font-variant-numeric:tabular-nums}
+.membership #program{padding-bottom:46px}
+.membership #together{padding-top:36px}
+.membership #price .block>p{margin-bottom:26px}
+.membership-dock{display:none}
+@media(max-width:820px){
+ .membership .hero{padding:34px 0 10px;min-height:0}
+ .membership .hero h1{font-size:clamp(35px,10vw,53px)}
+ .membership .hero .copy p{margin-bottom:17px;line-height:1.55}
+ .membership .hero .art{max-width:250px;margin-top:14px}
+ .membership .hero .more{margin-left:10px;font-size:14px}
+ .membership .hero .btn{font-size:15px;padding:13px 16px}
+ .membership .hero .btn svg{width:17px;height:17px}
+ .club-purpose{grid-template-columns:1fr;gap:23px;padding:33px 0 20px}
+ .purpose-copy h2{font-size:clamp(26px,7.4vw,37px);margin:7px 0 13px}
+ .purpose-copy p{font-size:15px}
+ .purpose-values article{padding:13px 14px;gap:11px}
+ .purpose-values h3{font-size:17px}
+ .purpose-values p{font-size:14px}
+ .early-host{align-items:flex-start;flex-direction:column;gap:12px;padding:14px 0 22px}
+ .early-host-copy>img{width:46px;height:46px}
+ .early-host-copy strong{font-size:15px}
+ .early-apps{gap:9px;flex-wrap:wrap}
+ .early-apps img{width:34px;height:34px}
+ .early-apps a{font-size:14px}
+ .membership #weeks .block{padding:44px 0}
+ .regular-schedule div{grid-template-columns:1fr auto;gap:8px 12px!important}
+ .regular-schedule strong{grid-column:1/-1}
+ .regular-schedule span{grid-column:2;grid-row:1;margin-left:0!important}
+ .membership #weeks .regular-schedule em,.membership #weeks .regular-schedule span{white-space:normal;font-size:13px}
+ .membership #program,.membership #together{padding-bottom:30px}
+ .membership #together{padding-top:22px}
+ .membership{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .membership .membership-dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:4;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:10px 5% calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e1e9f3;box-shadow:0 -4px 18px #0e21430c}
+ .membership-dock strong,.membership-dock small{display:block;line-height:1.35}
+ .membership-dock strong{font-size:15px}
+ .membership-dock small{font-size:12px;margin-top:3px}
+ .membership .membership-dock .btn{flex:none;font-size:15px;padding:11px 14px;border-radius:12px;gap:6px;min-height:44px}
+ .membership .membership-dock .btn svg{width:16px;height:16px}
+}
+@media(max-width:355px){.membership .hero .more{display:inline-flex;margin:0 0 0 8px}.membership .hero .btn{padding:12px 11px;font-size:14px}.membership-dock small{font-size:11px}}

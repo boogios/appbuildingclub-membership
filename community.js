@@ -36,7 +36,7 @@ function showExample(selected) {
   const joinLink = $('#join-path')
   joinLink.href = plan ? 'membership.html?plan=' + plan + '#start' : 'membership.html'
   $('#club-membership').href = joinLink.getAttribute('href')
-  joinLink.textContent = plan ? (plan === 'release' ? '출시 준비 한 달 보기 →' : '운영·성장 한 달 보기 →') : '멤버십 살펴보기 →'
+  joinLink.textContent = plan ? (plan === 'release' ? '출시 준비 활동 보기 →' : '운영·성장 활동 보기 →') : '클럽 참여 안내 →'
   choices.forEach(button => {
     const active = button === selected
     button.setAttribute('aria-pressed', String(active))
