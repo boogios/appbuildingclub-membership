@@ -2,8 +2,15 @@ const $ = s => document.querySelector(s)
 const tracks = [
   {
     key: 'release',
-    title: '설명 없이도 쓸 수 있을까요?',
-    description: '동료에게 앱을 건네고 잠깐 지켜봐요. 어디서 망설였는지 물어보고, 출시 전에 고칠 곳을 정해요.',
+    weekTitle:['저장 버튼 하나도','같이 고민해요'],
+    activities:[
+      ['월요일엔 질문 하나','“점심값을 적어볼래요?”','테스트 링크를 같이 올려요.'],
+      ['수요일엔 앱 바꿔 쓰기','어디를 먼저 눌렀는지 보고','왜 그랬는지 물어봐요.'],
+      ['일요일엔 바뀐 화면','고친 화면을 올리고','한 번 더 써달라고 해요.']
+    ],
+    practice:['peer-test','가계부로 먼저 해보기 →'],
+    title: '처음 쓰는 모습을 지켜봐요',
+    description: '동료에게 부탁할 일을 하나만 정해요. 설명 없이 해보는 모습을 보고, 출시 전에 손볼 곳을 찾아요.',
     prepare: '직접 눌러볼 수 있는 화면 하나',
     goal: '테스트 버전 또는 심사 제출 자료',
     art: 'modi-dev-04',
@@ -12,13 +19,20 @@ const tracks = [
   },
   {
     key: 'growth',
-    title: '어느 화면에서 망설일까요?',
-    description: '사람들이 자주 멈추는 화면을 같이 써봐요. 한 곳만 바꿔보고 반응이 어떻게 달라지는지 살펴봐요.',
+    weekTitle:['다시 열어본 이유를','같이 찾아봐요'],
+    activities:[
+      ['월요일엔 질문 하나','“그 뒤에 또 열어봤어요?”','사용자에게 물어봐요.'],
+      ['수요일엔 답 나누기','어떤 때 앱을 켰는지','동료와 같이 살펴봐요.'],
+      ['일요일엔 다음 실험','일주일 동안 해볼 일을','하나만 골라서 올려요.']
+    ],
+    practice:['return-visit','출시 후 대화 기록지 써보기 →'],
+    title: '앱을 다시 연 날, 뭘 하셨나요?',
+    description: '처음 써본 분에게 일주일 뒤에 다시 물어봐요. 언제 앱을 열었는지 듣고, 다음에 바꿀 곳을 하나 정해요.',
     prepare: '바꾸고 싶은 화면과 사용 기록',
     goal: '개선 전후 화면과 다음 실험 계획',
     art: 'modi-business-03',
     example: '예시  “일기 앱을 출시했는데 첫 화면을 바꾸고 싶어요.”',
-    weeks: ['바꿀 화면과 현재 수치 기록하기', '동료가 망설인 이유 들어보기', '한 곳을 바꾸고 반응 살펴보기', '바뀐 모습과 다음 계획 나누기'],
+    weeks: ['첫 사용자와 현재 사용 기록 살펴보기', '앱을 다시 쓴 이유와 안 쓴 이유 듣기', '한 곳을 바꾸고 반응 살펴보기', '바뀐 모습과 다음 계획 나누기'],
   },
 ]
 const buttons = [...document.querySelectorAll('.switch button')]
@@ -48,6 +62,16 @@ function show(n, remember = true) {
   $('#rows').innerHTML = dates.map((date, i) =>
     `<div><em>${i+1}주 차</em><strong>${track.weeks[i]}</strong><span>${date}　${i === 3 ? '14:00–16:00' : '21:00–22:30'}</span></div>`
   ).join('')
+  const [first, second] = track.weekTitle
+  $('#together h2').replaceChildren(first, document.createElement('br'), second)
+  document.querySelectorAll('.trio article').forEach((article,i) => {
+    const [title, line1, line2] = track.activities[i]
+    article.querySelector('h3').textContent = title
+    article.querySelector('span:first-child').textContent = line1
+    article.querySelector('span:last-child').textContent = line2
+  })
+  $('#practice-path').href = 'index.html#' + track.practice[0]
+  $('#practice-path').textContent = track.practice[1]
   $('#app-example').textContent = track.example
   const greeting = name => '안녕하세요, 부기님!\n1월 ' + name + ' 모임이 궁금해요.'
   if (!draft.dataset.edited) {
@@ -92,8 +116,31 @@ document.querySelectorAll('.inquiry, #apply').forEach(button => {
   }
 })
 
+const versions = [
+  {
+    key:'july', src:'assets/sumora-july.png',
+    alt:$('#compare-image').alt, caption:$('#demo-caption').textContent
+  },
+  {
+    key:'december', src:'assets/sumora-quick.png',
+    alt:'12월 지출 입력 화면. 오른쪽 위에 작은 저장 버튼이 있어요.',
+    caption:'12월엔 저장 버튼을 오른쪽 위로 옮겼어요.'
+  }
+]
+const compareButtons = [...document.querySelectorAll('#demo-switch button')]
+compareButtons.forEach((button,i) => {
+  button.onclick = () => {
+    const version = versions[i]
+    compareButtons.forEach((item, j) => item.setAttribute('aria-pressed', i === j))
+    $('#compare-link').dataset.version = version.key
+    $('#compare-link').href = $('#compare-image').src = version.src
+    $('#compare-image').alt = version.alt
+    $('#demo-caption').textContent = version.caption
+  }
+})
+
 function openClubSection() {
- const target = { '#archive':'library', '#peer-test':'peer-test', '#notes':'notes' }[location.hash]
+ const target = { '#archive':'library', '#peer-test':'peer-test', '#notes':'notes', '#return-visit':'return-visit' }[location.hash]
  if (target) location.replace('index.html#' + target)
 }
 window.addEventListener('hashchange', openClubSection)

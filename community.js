@@ -53,17 +53,68 @@ function revealHostApps() {
 window.addEventListener('hashchange', revealHostApps)
 revealHostApps()
 
-const lessons = [
- $('#lesson').textContent,
- '오른쪽 아래 +를 누르면 기록 화면이 열려요. 24,000원을 적고 나면 어디를 눌러 저장할까요?',
- '“저장 버튼이 아래에 있을 줄 알았어요.” 이런 얘기를 들었다면 버튼을 아래로 옮겨서 다른 분께도 보여주세요.'
-]
+const practiceScreen = $('.practice-screen')
+const target = $('.practice-hit')
 const steps = [...document.querySelectorAll('.steps button')]
-steps.forEach((button,index)=>button.onclick=()=>{
-  steps.forEach((step,i)=>step.setAttribute('aria-pressed',i===index))
-  $('#lesson').textContent=lessons[index]
-  $('.phones').dataset.step=index
-})
+const lessons = [
+  {
+    prompt: $('#lesson').textContent,
+    image: 'assets/sumora-home.png',
+    alt: $('#practice-image').alt,
+    action: '지출 추가',
+    hint: '오른쪽 아래 파란색 +를 눌러보세요.'
+  },
+  {
+    prompt: '24,000원을 적어뒀어요. 저장해 볼까요?',
+    image: 'assets/sumora-quick.png',
+    alt: '지출 금액 24,000원이 입력된 화면이에요.',
+    action: '저장',
+    hint: '오른쪽 위에 있는 ‘저장’을 눌러보세요.'
+  },
+  {
+    prompt: '저장 버튼을 찾을 때 어디부터 봤나요?',
+    image: 'assets/sumora-quick.png',
+    alt: '오른쪽 위에 저장 버튼이 있어요.',
+    action: '저장 버튼 위치',
+    hint: '이번엔 동료에게 내 앱을 건네보세요. 어디를 먼저 누르나요?'
+  }
+]
+let step = 0
+function showStep(index) {
+  step = index
+  const lesson = lessons[index]
+  const finished = index === lessons.length - 1
+  steps.forEach((button, i) => button.setAttribute('aria-pressed', i === index))
+  practiceScreen.dataset.step = index
+  practiceScreen.classList.toggle('is-hinted', finished)
+  $('#lesson').textContent = lesson.prompt
+  $('#practice-image').src = $('#practice-full').href = lesson.image
+  $('#practice-image').alt = lesson.alt
+  target.setAttribute('aria-label', lesson.action)
+  target.disabled = finished
+  $('#lab-hint').hidden = finished
+  $('#lab-next').textContent = finished ? '다시 해보기 ↺' : '다음 단계 →'
+  $('#tap-hint').textContent = finished ? lesson.hint : ''
+  // The next target is near the top after tapping + at the bottom of the phone.
+  const prompt = $('#lesson')
+  prompt.focus({preventScroll:true})
+  if (prompt.getBoundingClientRect().top < 76 || target.getBoundingClientRect().bottom > window.innerHeight)
+    prompt.scrollIntoView?.({block:'start', behavior:'instant'})
+}
+function revealHint() {
+  if (target.disabled) return
+  practiceScreen.classList.add('is-hinted')
+  $('#tap-hint').textContent = lessons[step].hint
+  const rect = target.getBoundingClientRect()
+  if (rect.top < 76 || rect.bottom > window.innerHeight)
+    target.scrollIntoView?.({block:'center', behavior:'instant'})
+}
+steps.forEach((button, i) => button.onclick = () => showStep(i))
+target.onclick = () => showStep(step + 1)
+$('#lab-hint').onclick = revealHint
+$('#practice-image').onclick = revealHint
+$('#lab-next').onclick = () => showStep((step + 1) % lessons.length)
+
 const pages = [
  ['slide-08','습관 관리와 가계부 앱에서 첫 기능을 고르는 실습 예시','12.05 · 앱빌딩클럽 1기 실습 자료'],
  ['slide-18','할 일을 추가하고 앱을 다시 열 때까지 확인하는 테스트표','12.05 · 앱빌딩클럽 1기 실습 자료'],
@@ -81,37 +132,74 @@ tabs.forEach((tab,i)=>tab.onclick=()=>{
   tabs.forEach((item,j)=>item.setAttribute('aria-pressed',i===j))
   $('#slide').alt=alt
   $('#slide').src=$('#original').href=$('#enlarge').href='assets/'+name+'.png'
-  $('figcaption span').textContent=date
+  $('.album figcaption span').textContent=date
 })
 
 const fields = [...document.querySelectorAll('.note-grid textarea')]
-const sample = fields.map(field => field.placeholder)
+const labels = [...document.querySelectorAll('.note-grid label span')]
+const modes = [...document.querySelectorAll('.note-types button')]
 const guide = $('#note-guide')
-const defaultGuide = guide.textContent
 const weekly = $('#weekly')
+const forms = [
+  {
+    heading:'동료 테스트', labels:labels.map(label => label.textContent),
+    prompts:fields.map(field => field.placeholder), guide:guide.textContent
+  },
+  {
+    heading:'출시 후 대화',
+    labels:['01　처음 쓴 계기', '02　일주일 뒤에 들은 말', '03　다음 7일에 해볼 일'],
+    prompts:['점심값을 기록하려고 깔았다.', '“어제 쓴 금액이 궁금해서 다시 열었어요.”', '어제 쓴 금액을 첫 화면에 보여주고 반응 듣기'],
+    guide:'들은 말을 적고 다음에 해볼 일을 하나 정해요.'
+  }
+]
+const drafts = forms.map(() => fields.map(() => ''))
+let mode = 0
 let includeChecklist = false
-function prepareNote(fromWeekly) {
-  includeChecklist = fromWeekly
+function prepareNote(index, fromWeekly = false) {
+  drafts[mode] = fields.map(field => field.value)
+  mode = index
+  includeChecklist = index === 0 && fromWeekly
+  const form = forms[mode]
   const {task, observation, question} = weekly.dataset
-  const prompts = fromWeekly ? [task, observation, question] : sample
-  fields.forEach((field, i) => field.placeholder = prompts[i])
-  guide.textContent = fromWeekly
-    ? '위에서 체크한 내용도 같이 저장돼요.'
-    : defaultGuide
+  const prompts = includeChecklist ? [task, observation, question] : form.prompts
+  modes.forEach((button,i) => button.setAttribute('aria-pressed', i === mode))
+  $('.pair-guide').hidden = mode !== 0
+  $('.visit-intro').hidden = mode === 0
+  fields.forEach((field, i) => {
+    labels[i].textContent = form.labels[i]
+    field.placeholder = prompts[i]
+    field.value = drafts[mode][i]
+  })
+  guide.textContent = includeChecklist ? '위에서 체크한 내용도 같이 저장돼요.' : form.guide
+  showExample(choices[mode + 1])
 }
-$('#weekly-record').addEventListener('click', () => prepareNote(true))
-$('.record-link').addEventListener('click', () => prepareNote(false))
+function readNoteHash() {
+  if (location.hash === '#return-visit') prepareNote(1)
+  if (location.hash === '#notes' && mode === 1) prepareNote(0)
+}
+modes.forEach((button, i) => button.addEventListener('click', () => {
+  if (mode !== i) prepareNote(i, i === 0 && !!weekly.querySelector('input:checked'))
+  if (/^https?:$/.test(location.protocol))
+    history.replaceState(history.state, '', i === 1 ? '#return-visit' : '#notes')
+}))
+$('#weekly-record').addEventListener('click', () => prepareNote(0, true))
+$('.record-link').addEventListener('click', () => prepareNote(0))
+document.querySelectorAll('[data-visit]').forEach(link =>
+  link.addEventListener('click', () => prepareNote(1)))
+window.addEventListener('hashchange', readNoteHash)
+readNoteHash()
 
 $('#save-note').onclick = () => {
- const notes = fields.map(field => field.labels[0].textContent.trim() + '\n' + (field.value.trim() || '______________________'))
+ const notes = fields.map((field,i) => labels[i].textContent + '\n' + (field.value.trim() || '______________________'))
  if (includeChecklist) {
    const checks = [...weekly.querySelectorAll('input')].map(input =>
      (input.checked ? '☑ ' : '☐ ') + input.labels[0].textContent.trim())
    notes.unshift(weekly.querySelector('legend strong').textContent.trim() + '\n' + checks.join('\n'))
  }
- const file = new Blob(['\uFEFF앱빌딩클럽 · 동료 테스트 기록지\n\n' + notes.join('\n\n')], {type:'text/plain;charset=utf-8'})
+ const name = forms[mode].heading
+ const file = new Blob(['\uFEFF앱빌딩클럽 · ' + name + ' 기록지\n\n' + notes.join('\n\n')], {type:'text/plain;charset=utf-8'})
  const link = document.createElement('a')
- link.download = '앱빌딩클럽-동료테스트.txt'
+ link.download = '앱빌딩클럽-' + name.replaceAll(' ', '') + '.txt'
  link.href = URL.createObjectURL(file)
  document.body.append(link)
  link.click()
@@ -130,7 +218,7 @@ function refreshWeekly() {
 }
 weekly.addEventListener('change', () => {
   refreshWeekly()
-  prepareNote(true)
+  prepareNote(0, true)
 })
 window.addEventListener('pageshow', refreshWeekly)
 document.addEventListener('visibilitychange', refreshWeekly)

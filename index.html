@@ -7,8 +7,8 @@
 <title>앱빌딩클럽 | 서로의 앱을 써보는 모임</title>
 <meta name="description" content="동료에게 앱을 건네고 어디서 멈추는지 살펴보세요. 모임 소식과 앱 기획, 사용자 테스트, 첫 출시 자료를 무료로 나눠요.">
 <link rel="icon" href="assets/modi.png">
-<link rel="stylesheet" href="style.css?v=club5">
-<link rel="stylesheet" href="community.css?v=club4">
+<link rel="stylesheet" href="style.css?v=club6">
+<link rel="stylesheet" href="community.css?v=club6">
 <meta property="og:title" content="앱빌딩클럽 | 서로의 앱을 써보는 모임">
 <meta property="og:description" content="서로의 앱을 써보고, 만든 과정과 배운 것을 나누는 커뮤니티예요.">
 </head>
@@ -44,12 +44,18 @@
 </div>
 <div class="weekly-feature">
 <div>
-<strong>12월 27일 출시 실습 준비</strong>
-<h3>첫날 만든 할 일 앱,<br>스토어에 올리려면?</h3>
-<p>12월 5일엔 할 일을 하나 적고 체크해 봤어요. 이번엔 앱을 처음 써보는 분께 이렇게 부탁해 볼까요?</p>
+<strong>12월 27일 · 출시 전 연습</strong>
+<h3>첫 모임에서 만든 앱을<br>서로 바꿔 써요</h3>
+<p>1기 첫날엔 할 일을 적고 체크해 봤어요. 이번엔 옆 사람에게 휴대폰을 건네고 이렇게 부탁해요.</p>
 <blockquote>“책 10쪽 읽기를 추가하고 <span>다 읽었다고 표시해 주세요.”</span></blockquote>
 <a class="weekly-material" href="#library" data-material="slide-18">첫 모임 테스트표 보기 ↓</a>
 </div>
+<figure class="cohort-shot">
+<a href="assets/club-todo.png" target="_blank" rel="noopener" aria-label="1기 할 일 앱 예제 크게 보기">
+<img src="assets/club-todo.png" alt="1기 실습 예제에서 책 10쪽을 읽고 완료 표시를 한 모습" width="896" height="1016" loading="lazy">
+</a>
+<figcaption>12월 5일 · 1기 실습 예제</figcaption>
+</figure>
 <div class="weekly-check">
 <fieldset>
 <legend><span><strong>출시 전 확인할 세 가지</strong> <output aria-live="polite">0 / 3 확인</output></span></legend>
@@ -59,14 +65,14 @@
 </fieldset>
 <div class="weekly-links">
 <a href="#notes" id="weekly-record">기록지 쓰기 ↓</a>
-<a href="checklist.txt" download>체크리스트 받기 ↓</a>
+<a href="launch-note.txt" download="앱빌딩클럽-심사메모.txt">심사 메모 양식 ↓</a>
 </div></div>
 </div>
 </section>
 <section id="practice" aria-labelledby="practice-title">
 <div>
 <h2 id="practice-title">지금 어디까지 만들었나요?</h2>
-<p>단계마다 바로 해볼 수 있는 실습을 골라뒀어요.</p>
+<p>지금 내 앱에 맞는 연습을 하나 골라보세요.</p>
 <div class="stages" role="group" aria-label="내 앱의 진행 단계" hidden>
 <button aria-pressed="true" aria-controls="first">아이디어</button>
 <button aria-pressed="false" aria-controls="test">첫 화면</button>
@@ -75,7 +81,7 @@
 <div class="examples" aria-live="polite" aria-atomic="true">
 <article id="first">
 <strong>첫 기능 고르기</strong>
-<h3>하고 싶은 게 너무 많아요</h3>
+<h3>만들고 싶은 게 많아요</h3>
 <p>가계부라면 커피값부터 적어봐요.<br>내 앱에선 뭘 먼저 해볼까요?</p>
 <a href="#library" data-material="slide-08">첫 기능 예시 보기 ↓</a></article>
 <article id="test">
@@ -84,51 +90,95 @@
 <p>“점심값을 한번 적어볼래요?”<br>어디를 먼저 누르는지 지켜봐요.</p>
 <a href="#peer-test">가계부로 연습해 보기 ↓</a></article>
 <article id="launch">
-<strong>첫 사용자와 대화하기</strong>
-<h3>내 앱을 어떻게 찾았을까요?</h3>
-<p>“뭐라고 검색하셨어요?”<br>그 표현으로 앱 소개를 바꿔봐요.</p>
-<a href="#library" data-material="discussion-5">첫 사용자 질문지 보기 ↓</a></article>
+<strong>출시 후 일주일</strong>
+<h3>다시 쓴 이유가 궁금해요</h3>
+<p>“그 뒤에 앱을 또 열어보셨어요?”<br>어떤 때였는지 들어봐요.</p>
+<a href="#return-visit" data-visit>출시 후 대화 기록지 쓰기 ↓</a></article>
 </div></section>
 <section id="news"><h2>지난 모임 이야기</h2>
 <div class="stories">
 <article><button class="cover lemon" data-story="next" aria-label="첫 사용자와 수익화 이야기 읽기"><span>출시 다음엔<br>뭘 해볼까?</span><img src="assets/modi-dev-07.png" alt=""></button>
 <time datetime="2026-12-12">2026.12.12 · 1인 앱 개발자 모임</time>
 <h3><button data-story="next">첫 사용자는 어디서 만날까요? ↗</button></h3>
-<p>처음 써볼 사람을 어디서 찾고, 어떤 기능에 돈을 낼지 얘기해 봐요.</p></article>
+<p>앱을 처음 써볼 사람을 만나는 방법과 첫 결제에 관한 질문을 모았어요.</p></article>
 <article><button class="cover" data-story="idea" aria-label="첫 모임 이야기 읽기"><span>내 아이디어를<br>딱 한 가지<br>기능으로</span><img src="assets/modi-emotion-08.png" alt=""></button>
 <time datetime="2026-12-05">2026.12.05 · 앱빌딩클럽 첫 실습</time>
-<h3><button data-story="idea">첫 기능은 어디까지 만들까요? ↗</button></h3>
-<p>커피값을 적고 앱을 닫았어요. 다시 열어도 기록이 남아 있을까요?</p></article>
+<h3><button data-story="idea">커피값 한 번 적어보기 ↗</button></h3>
+<p>첫 모임에선 할 일을 하나 적고 체크해 봤어요. 가계부라면 어디까지 만들어볼까요?</p></article>
 </div></section>
 </div>
-<section class="lab" id="peer-test"><div class="wrap labgrid">
-<div><em>무료 실습 · 동료 테스트</em><h2>점심값 24,000원,<br> 어디를 눌러 기록할까요?</h2>
-<p>부기가 만든 가계부 앱 Sumora로 연습해 봐요.</p>
-<div class="steps" role="group" aria-label="테스트 단계"><button aria-pressed="true">1. 첫 화면</button><button aria-pressed="false">2. 기록하기</button><button aria-pressed="false">3. 피드백</button></div>
-<p id="lesson" aria-live="polite">첫 화면에서 지출을 추가하는 버튼을 찾아보세요.</p><a class="record-link" href="#notes">테스트 기록지로 이동 ↓</a></div>
-<div class="phones"><img src="assets/home.png" alt="Sumora의 첫 화면과 오른쪽 아래 추가 버튼" loading="lazy"><img src="assets/quick.png" alt="금액을 입력하고 카테고리를 고르는 기록 추가 화면" loading="lazy"></div>
-</div></section>
+<section class="lab" id="peer-test" aria-labelledby="lab-title">
+<div class="wrap labgrid">
+<div class="lab-intro">
+<em>무료 실습 · 동료 테스트</em>
+<h2 id="lab-title">점심값 24,000원을<br>기록해 보세요</h2>
+<p>부기가 만든 가계부 <span lang="en">Sumora</span>예요.<br>화면 속 버튼을 직접 눌러보세요.</p>
+<div class="steps" role="group" aria-label="실습 단계">
+<button aria-pressed="true">1. 첫 화면</button><button aria-pressed="false">2. 저장하기</button><button aria-pressed="false">3. 돌아보기</button>
+</div>
+<p id="lesson" aria-live="polite" tabindex="-1">어디를 누르면 지출을 적을 수 있을까요?</p>
+</div>
+<figure class="practice-figure">
+<div class="practice-screen" data-step="0">
+<img id="practice-image" draggable="false" src="assets/sumora-home.png" width="1206" height="2622" alt="가계부 첫 화면. 오늘의 수입과 지출, 아래쪽에 기록 목록이 있어요." loading="lazy">
+<button class="practice-hit" aria-label="지출 추가" aria-describedby="lesson"></button>
+</div>
+<figcaption><a id="practice-full" href="assets/sumora-home.png" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption>
+</figure>
+<div class="lab-outro">
+<p id="tap-hint" role="status"></p>
+<div class="lab-buttons">
+<button id="lab-hint" aria-controls="tap-hint">힌트 보기</button>
+<button id="lab-next">다음 단계 →</button>
+</div>
+<a class="record-link" href="#notes">내 앱으로 8분 실습해 보기 ↓</a>
+</div>
+</div>
+</section>
 <section class="wrap notebook" id="notes" aria-labelledby="note-title">
-<em>내 앱으로 해보기</em><h2 id="note-title">어디에서 잠깐 멈췄나요?</h2>
-<p id="note-guide">예상과 달랐던 행동 하나만 남겨보세요.</p>
-<div class="note-grid">
-<label>01　부탁한 일<textarea rows="3" placeholder="점심값 24,000원 기록하기"></textarea></label>
-<label>02　동료가 한 행동<textarea rows="3" placeholder="화면 아래에서 저장 버튼을 찾았다."></textarea></label>
-<label>03　다음에 확인할 것<textarea rows="3" placeholder="아래로 옮기면 바로 찾을까?"></textarea></label>
+<span id="return-visit" aria-hidden="true"></span>
+<em>내 앱으로 해보기</em><h2 id="note-title">같이 써보고 남긴 메모</h2>
+<div class="note-types" role="group" aria-label="기록지 고르기">
+<button type="button" aria-pressed="true">화면 테스트</button>
+<button type="button" aria-pressed="false">출시 후 대화</button>
 </div>
-<div class="note-end"><button class="btn small" id="save-note">기록지 저장 ↓</button><small>빈 양식도 받을 수 있어요. 쓴 내용은 서버에 보내지 않으니 새로고침 전에 저장해 주세요.</small></div>
+<div class="pair-guide">
+<strong>8분 뒤엔 서로 역할을 바꿔요.</strong>
+<ol>
+<li><b>2분</b> 앱을 소개하고 한 가지를 부탁해요.</li>
+<li><b>3분</b> 동료가 쓰는 모습을 지켜봐요.</li>
+<li><b>3분</b> 편한 점과 헷갈린 점을 나눠요.</li>
+</ol>
+<small>12월 27일 출시 실습 중에서</small>
+</div>
+<div class="visit-intro" hidden>
+<strong>“지난주에 이 앱을 다시 열어보셨어요?”</strong>
+<p>다시 썼다면 그때 뭘 하려고 했는지, 안 썼다면 그동안 어떻게 해결했는지 들어봐요.</p>
+<a href="#library" data-material="discussion-5">12월 모임 질문지 보기 ↓</a>
+</div>
+<p id="note-guide" aria-live="polite">예상과 달랐던 행동 하나만 남겨보세요.</p>
+<div class="note-grid">
+<label><span>01　부탁한 일</span><textarea rows="3" placeholder="점심값 24,000원 기록하기"></textarea></label>
+<label><span>02　동료가 한 행동</span><textarea rows="3" placeholder="화면 아래에서 저장 버튼을 찾았다."></textarea></label>
+<label><span>03　다음에 확인할 것</span><textarea rows="3" placeholder="아래로 옮기면 바로 찾을까?"></textarea></label>
+</div>
+<div class="note-end"><button class="btn small" id="save-note">기록지 저장 ↓</button>
+<small>입력한 내용은 이 화면에만 남아요. 새로고침 전에 저장해 주세요. 빈 양식도 받을 수 있어요.</small></div>
 </section>
 <div class="wrap page">
 <section id="library" class="public-library">
 <div><h2>공개 자료실</h2>
-<p>모임에서 쓴 자료를 모아뒀어요. 가입 없이 편하게 보세요.</p>
-<a href="checklist.txt" download>첫 출시 전 체크리스트 받기 ↓</a></div>
+<p>첫 모임부터 출시 연습까지, 같이 보던 자료예요. 가입 없이 편하게 보세요.</p>
+<div class="resource-downloads">
+<a href="checklist.txt" download="앱빌딩클럽-첫출시.txt">첫 출시 전 체크리스트 ↓</a>
+<a href="launch-note.txt" download="앱빌딩클럽-심사메모.txt">12월 27일 심사 메모 양식 ↓</a>
+</div></div>
 <div class="album"><div class="albumtabs" role="group" aria-label="발표 자료 선택"><button aria-pressed="true">첫 기능</button><button aria-pressed="false">동작 테스트</button><button aria-pressed="false">첫 사용자</button><button aria-pressed="false">수익화</button><button aria-pressed="false">다음 목표</button></div>
 <figure aria-live="polite"><a id="original" href="assets/slide-08.png" target="_blank" rel="noopener"><img id="slide" src="assets/slide-08.png" alt="습관 관리와 가계부 앱에서 첫 기능을 고르는 실습 예시" loading="lazy"></a>
 <figcaption><span>12.05 · 앱빌딩클럽 1기 실습 자료</span><a id="enlarge" href="assets/slide-08.png" target="_blank" rel="noopener">크게 보기 ↗</a></figcaption></figure>
 </div>
 </section>
-<section id="join"><img src="assets/modi-social-01.png" alt=""><div><h2>내 앱도 같이 써볼까요?</h2><p>3~4명이 서로의 앱을 써보고<br>다음 주엔 고친 화면을 다시 봐요.</p></div><a id="join-path" class="btn" href="membership.html">멤버십 살펴보기 →</a></section>
+<section id="join"><img src="assets/modi-social-01.png" alt=""><div><h2>이번엔 내 앱도 같이 봐요</h2><p>3~4명이 서로의 앱을 써보고<br>다음 주엔 고친 화면을 다시 봐요.</p></div><a id="join-path" class="btn" href="membership.html">멤버십 살펴보기 →</a></section>
 <details id="club-host"><summary>부기 소개와 1:1 멘토링 후기</summary>
 <div id="apps">
 <a href="https://boogios-studio.vercel.app/" target="_blank" rel="noopener">부기 소개와 전체 앱 보기 ↗</a>
@@ -140,7 +190,7 @@
 <dialog id="idea" aria-labelledby="ideaTitle"><form method="dialog"><button aria-label="닫기">×</button></form>
 <small>2026.12.05 · 앱빌딩클럽 첫 실습</small><h2 id="ideaTitle">가계부를 만든다면,<br>오늘은 어디까지?</h2>
 <p>은행 연동, 지출 자동 분류, 가족 공유. 가계부에 넣고 싶은 기능을 적다 보면 목록이 금방 길어져요.</p>
-<p>그래서 첫 실습에선 지출 한 건만 적어보기로 했어요. 목록에 방금 쓴 금액이 뜨는지 보는 거예요.</p>
+<p>첫 모임에선 ‘책 10쪽’을 적고 체크해 봤어요. 가계부도 작게 시작해요. 오늘 마신 커피 한 잔 값만 적어보는 거예요.</p>
 <img src="assets/slide-08.png" alt="습관 관리 앱과 가계부의 첫 기능 비교">
 <p>앱을 껐다 켜도 기록이 남아 있나요? 내 앱에서도 이렇게 확인할 수 있는 기능 하나를 골라보세요.</p>
 <a href="#peer-test">가계부로 연습해 보기 ↓</a></dialog>
@@ -150,7 +200,8 @@
 <p>일주일 뒤에 한 번 더 물어봐요.<br>“앱을 다시 열어보셨어요?”<br>다시 열었다면 그 이유도 들어봐요.</p>
 <img src="assets/goal.png" alt="출시, 수익, 전환 중 한 가지 목표를 적는 모임 자료">
 <p>질문 하나를 골라 답을 들어보고, 다음 일주일 동안 해볼 일을 정해봐요.</p>
+<p><a href="#return-visit" data-visit>출시 후 대화 기록지 쓰기 ↓</a></p>
 <p><a href="assets/discussion-5.png" target="_blank" rel="noopener">첫 사용자 질문지 ↗</a></p>
 <p><a href="assets/discussion-6.png" target="_blank" rel="noopener">수익화 질문지 ↗</a></p>
 <a href="assets/goal.png" target="_blank" rel="noopener">목표 정하기 자료 열기 ↗</a></dialog>
-<script src="community.js?v=club4"></script></body></html>
+<script src="community.js?v=club6"></script></body></html>
