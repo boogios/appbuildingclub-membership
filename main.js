@@ -6,7 +6,7 @@ const tracks = [
     "art": "modi-dev-04",
     "steps": [
       "기획할 때는 누가 어떤 순간에 쓸 앱인지, 첫 버전에 어떤 기능을 넣을지 얘기해요.",
-      "디자인을 보면서 처음 쓰는 사람이 어디를 누를지 같이 짚어봐요.",
+      "“이 화면을 처음 보면 어디를 누를 것 같아요?” 서로 만든 화면을 보면서 물어봐요.",
       "개발하다 막힌 부분을 풀고, 테스트부터 스토어 심사까지 어떻게 준비했는지 나눠요."
     ]
   },
@@ -120,3 +120,17 @@ document.querySelectorAll('#faq details').forEach(detail=>{
   }
  })
 })
+
+// Keep the floating invitation between the hero and the price section.
+const dock = $('.membership-dock')
+const hero = $('.sky')
+const price = $('#price')
+const mobile = window.matchMedia('(max-width:820px)')
+function updateDock() {
+  dock.hidden = !mobile.matches || hero.getBoundingClientRect().bottom > $('header').getBoundingClientRect().bottom
+    || price.getBoundingClientRect().top <= window.innerHeight
+}
+window.addEventListener('scroll',updateDock,{passive:true})
+window.addEventListener('resize',updateDock)
+window.addEventListener('pageshow',updateDock)
+updateDock()
