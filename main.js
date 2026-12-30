@@ -1,31 +1,25 @@
 const $ = s => document.querySelector(s)
 const tracks = [
   {
-    key: 'release',
-    activities:[
-      ['앱 테스트 및 피드백','서로 만든 앱을 직접 써보고','불편한 부분이나 개선 의견을 나눠요'],
-      ['개발 질문','개발하다 막힌 부분을 보여주고','서로 해결했던 방법을 공유해요'],
-      ['개발 근황 공유','최근 어떤 기능을 만들었는지','다음에 해보려는 것도 이야기해요']
-    ],
-    title: '앱을 만들고 있다면',
-    description: '만들고 있는 앱을 서로 써보고 UI나 사용성을 피드백해요. 개발하다 막힌 부분이나 스토어 출시 과정도 같이 이야기해요',
-    prepare: '직접 만든 앱이나 테스트 화면',
-    goal: 'UI, 앱 사용성, 개발, 출시',
-    art: 'modi-dev-04',
+    "key": "release",
+    "title": "아이디어를 첫 버전으로 만들 때",
+    "art": "modi-dev-04",
+    "steps": [
+      "기획할 때는 누가 어떤 순간에 쓸 앱인지, 첫 버전에 어떤 기능을 넣을지 얘기해요.",
+      "디자인을 보면서 처음 쓰는 사람이 어디를 누를지 같이 짚어봐요.",
+      "개발하다 막힌 부분을 풀고, 테스트부터 스토어 심사까지 어떻게 준비했는지 나눠요."
+    ]
   },
   {
-    key: 'growth',
-    activities:[
-      ['출시한 앱 피드백','앱을 직접 써보고','불편한 부분과 개선 의견을 나눠요'],
-      ['수익화와 마케팅','설치, 결제 전환, 재방문 같은 고민을','각자 어떤 방식으로 해결했는지 이야기해요'],
-      ['앱 운영 경험 공유','최근 업데이트한 기능이나 결과를 보고','다음에 해보고 싶은 일을 이야기해요']
-    ],
-    title: '앱을 이미 출시했다면',
-    description: '앱을 출시하고 나면 마케팅이나 수익화도 고민되잖아요. 각자 앱을 운영하면서 해본 것과 개선하고 싶은 부분을 이야기해요',
-    prepare: '출시한 앱이나 개선하고 싶은 화면',
-    goal: '앱 운영, ASO, 마케팅, 수익화',
-    art: 'modi-business-03',
-  },
+    "key": "growth",
+    "title": "출시한 앱을 키워갈 때",
+    "art": "modi-business-03",
+    "steps": [
+      "첫 사용자를 어디서 만났는지, 스토어 검색어와 소개 화면은 어떻게 바꿨는지 나눠요.",
+      "리뷰와 사용 기록을 보며 사람들이 다시 오는 이유를 찾고 다음 업데이트를 정해요.",
+      "직접 해본 마케팅과 광고·구독 수익을 비교하고, 다음에 시도할 방법을 얘기해요."
+    ]
+  }
 ]
 const buttons = [...document.querySelectorAll('.switch button')]
 const params = new URLSearchParams(location.search)
@@ -38,16 +32,12 @@ function show(n, remember = true) {
   }
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',n===i))
   $('.track h3').textContent = track.title
-  $('.track p').textContent = track.description
-  $('#prep').textContent = track.prepare
-  $('#goal').textContent = track.goal
-  $('.track img').src = 'assets/' + track.art + '.png'
-  document.querySelectorAll('.trio article').forEach((article,i)=>{
-    const [title,line1,line2]=track.activities[i]
-    article.querySelector('h3').textContent=title
-    article.querySelector('span:first-child').textContent=line1
-    article.querySelector('span:last-child').textContent=line2
-  })
+  $('.journey').replaceChildren(...track.steps.map(text=>{
+    const item=document.createElement('li')
+    item.textContent=text
+    return item
+  }))
+  $('.track img').src='assets/'+track.art+'.png'
 }
 buttons.forEach((button,i)=>button.onclick=()=>show(i))
 show(params.get('plan')==='growth'?1:0,false)
@@ -88,7 +78,7 @@ form.addEventListener('submit',async e=>{
   else if(result.status===400)status.textContent='이메일 주소와 동의 항목을 확인해 주세요'
   else status.textContent='연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요'
  }catch{status.textContent='연결에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요'}
- finally{clearTimeout(timeout);sending=false;submit.disabled=false;submit.textContent='오픈 알림 신청하기'}
+ finally{clearTimeout(timeout);sending=false;submit.disabled=false;submit.textContent='사전 오픈 알림 신청하기'}
 })
 const aliases={'#community-intro':'#start','#weekly':'#weeks','#news':'#library','#mentoring':'#host','#practice':'#program','#peer-test':'#library','#notes':'#library','#return-visit':'#program','#archive':'#library','#club-host':'#host','#apps':'#host','#join':'#price','#schedule':'#weeks','#demo':'#together'}
 function restoreSection(){
